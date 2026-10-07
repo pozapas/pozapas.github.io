@@ -1,0 +1,27 @@
+baseURL: "https://pozapas.github.io/"
+locale: "en-US"
+title: "Amir Rafe"
+enableRobotsTXT: true
+
+services:
+  disqus:
+    shortname: "https-pozapas-github-io"
+
+disableKinds:
+  - taxonomy
+  - term
+
+outputs:
+  home:
+    - HTML
+    - RSS
+  page:
+    - HTML
+
+pagination:
+  pagerSize: 6
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
