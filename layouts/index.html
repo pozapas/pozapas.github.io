@@ -47,17 +47,34 @@
     </div>
 
 
-    <section class="course-banner" aria-labelledby="course-banner-title" id="course">
-      <div class="course-banner-video">{{ partial "qcai-trailer.html" . }}</div>
-      <div>
-        <p class="course-kicker">New · open course</p>
-        <h2 id="course-banner-title">Quantum Causal AI</h2>
-        <p>A free course from counting and fair tests to quantum causal models: 80 lessons in 8 levels, interactive labs, and checked sources. A one-minute placement check suggests where to start.</p>
-        <div class="course-actions">
-          <a class="course-btn course-btn-primary" href="{{ "/courses/quantum-causal-ai/" | relURL }}">Explore the course</a>
+    <div class="feature-pair">
+      <section class="feature-card" aria-labelledby="course-banner-title" id="course">
+        <div class="feature-media">{{ partial "qcai-trailer.html" . }}</div>
+        <div class="feature-body">
+          <p class="course-kicker">New · open course</p>
+          <h2 id="course-banner-title">Quantum Causal AI</h2>
+          <p class="feature-line">From counting to quantum causal models.</p>
+          <p>A free course in 80 lessons across 8 levels, with interactive labs and checked sources. A one-minute placement check suggests where to start.</p>
+          <div class="course-actions">
+            <a class="course-btn course-btn-primary" href="{{ "/courses/quantum-causal-ai/" | relURL }}">Explore the course</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="feature-card feature-card-gazand" aria-labelledby="gazand-title" id="gazand">
+        <div class="feature-media">{{ partial "gazand-reel.html" . }}</div>
+        <div class="feature-body">
+          <p class="course-kicker">New · crash-scene engine</p>
+          <h2 id="gazand-title">Gazand</h2>
+          <p class="feature-line">From crash records to crash scenes.</p>
+          <p>Gazand rebuilds every crash in a dataset as a 3D replay on its real road, under the sun or rain of that minute, with the analysis beside it. The first case studies cover more than 120,000 Texas crashes involving sun glare and hydroplaning.</p>
+          <div class="course-actions">
+            <a class="course-btn course-btn-primary course-btn-ember" href="https://gazand.vercel.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
+            <a class="course-btn course-btn-quiet" href="{{ "/blogs/gazand/" | relURL }}">How it works</a>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <nav class="section-navigation" aria-label="Sections on this page">
       <ul>

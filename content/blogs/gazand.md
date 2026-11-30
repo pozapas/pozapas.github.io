@@ -1,0 +1,440 @@
+---
+draft: false
+title: "Gazand: From Crash Records to Crash Scenes"
+date: 2026-11-30
+author: "Amir Rafe"
+tags:
+  - Transportation Safety
+  - Crash Reconstruction
+  - Sun Glare
+  - Hydroplaning
+  - 3D Visualization
+  - Texas
+image: "/images/gazand/thumb.jpg"
+og_image: "/images/gazand/og.jpg"
+hide_lead: true
+description: "Gazand is a crash-scene engine. It rebuilds every crash in a dataset as a 3D replay on its real road, under the sun or rain of that minute. The first case studies are more than 120,000 Texas crashes involving sun glare and hydroplaning."
+---
+
+{{< rawhtml >}}
+<style>
+.gzp{--ink:#1c2a38;--ink2:#4a5866;--mute:#7b8794;--line:#dde3e9;--ember:#e8762b;--ember-d:#b4531a;--sky:#1565a7;--rain:#2b7fae;--paper:#fbfaf7}
+.gzp *{box-sizing:border-box}
+.gzp p{max-width:740px}
+.gzp .lede{font-size:19px;line-height:1.65;color:var(--ink);max-width:760px}
+.gzp h2{scroll-margin-top:90px}
+.gzp .eyebrow{display:block;font:600 12px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-d);margin:3.2em 0 -1.4em}
+/* hero */
+.gzp .hero{position:relative;margin:4px 0 30px;border-radius:16px;overflow:hidden;background:#0c131c;box-shadow:0 30px 60px -30px rgba(8,16,28,.7)}
+.gzp .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.gzp .hero figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden}
+.gzp .hero img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;transform:scale(1.04)}
+.gzp .hero figure:first-child img{object-position:40% 50%}
+.gzp .hero figure:last-child img{object-position:45% 50%}
+@media (prefers-reduced-motion:no-preference){.gzp .hero img{animation:gzp-drift 18s ease-in-out infinite alternate}.gzp .hero figure:last-child img{animation-delay:-9s}}
+@keyframes gzp-drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.gzp .hero figcaption{position:absolute;left:16px;bottom:14px;font:600 11px/1 "Roboto",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:7px 11px;border-radius:999px;background:rgba(10,18,28,.55);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gzp .hero figcaption i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:0;font-style:normal}
+.gzp .hero-cta{position:absolute;right:16px;bottom:12px;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font:600 13.5px/1 "Roboto",system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.gzp .hero-cta:hover,.gzp .hero-cta:focus-visible{background:var(--ember);color:#fff;transform:translateY(-1px)}
+.gzp .name-note{font-size:14px;color:var(--mute);margin-top:-6px}
+/* stats */
+.gzp .stats{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:34px 0 8px;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:none}
+.gzp .stats li{padding:18px 16px 16px;border-left:1px solid var(--line)}
+.gzp .stats li:first-child{border-left:0;padding-left:0}
+.gzp .stats strong{display:block;font:600 30px/1.05 "Roboto",system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.gzp .stats span{display:block;margin-top:6px;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+/* figures */
+.gzp figure.fig{margin:30px 0 34px;padding:22px 22px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.gzp figure.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.gzp figure.fig figcaption,.gzp figure.pair figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink2);max-width:740px}
+.gzp figure.fig figcaption b,.gzp figure.pair figcaption b{color:var(--ink);font-weight:600}
+.gzp svg text{font-family:"Roboto",system-ui,sans-serif}
+.gzp .t-ax{font-size:12px;fill:var(--ink2)}
+.gzp .t-sm{font-size:11px;fill:var(--mute)}
+.gzp .t-lb{font-size:13px;font-weight:600;fill:var(--ink)}
+.gzp .t-em{font-size:13px;font-weight:600;fill:var(--ember-d)}
+/* photo pairs */
+.gzp figure.pair{margin:30px 0 34px}
+.gzp .pair-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
+.gzp .pair-grid > div{position:relative;border-radius:12px;overflow:hidden;background:#0c131c;aspect-ratio:16/10}
+.gzp .pair-grid img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.gzp .pair-grid span{position:absolute;left:12px;top:12px;font:600 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:6px 9px;border-radius:999px;background:rgba(10,18,28,.55);border:1px solid rgba(255,255,255,.25)}
+/* record to scene */
+.gzp .record{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:4px 0 22px;padding:0;list-style:none;max-width:none}
+.gzp .record li{font:500 12.5px/1 "Roboto",system-ui,sans-serif;color:var(--ink);padding:8px 11px;border-radius:8px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 rgba(16,42,62,.04)}
+.gzp .record li.k{background:transparent;border:0;box-shadow:none;padding-left:0;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.gzp .record li.narr{font-style:italic;color:var(--ink2)}
+.gzp ol.flow{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;max-width:none;position:relative}
+.gzp ol.flow li{counter-increment:st;position:relative;padding:16px 16px 15px;border-radius:12px;background:#fff;border:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease,border-color .3s ease}
+.gzp .is-in ol.flow li{opacity:1;transform:none}
+.gzp .is-in ol.flow li:nth-child(2){transition-delay:.12s}.gzp .is-in ol.flow li:nth-child(3){transition-delay:.24s}
+.gzp .is-in ol.flow li:nth-child(4){transition-delay:.36s}.gzp .is-in ol.flow li:nth-child(5){transition-delay:.48s}.gzp .is-in ol.flow li:nth-child(6){transition-delay:.6s}
+.gzp ol.flow li::before{content:counter(st,decimal-leading-zero);display:block;font:700 11px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;color:var(--ember-d);margin-bottom:9px}
+.gzp ol.flow li::after{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ember),rgba(232,118,43,0));transform:scaleX(0);transform-origin:left;opacity:.9}
+@media (prefers-reduced-motion:no-preference){.gzp .is-in ol.flow li::after{animation:gzp-pulse 6s ease-in-out infinite}
+.gzp .is-in ol.flow li:nth-child(2)::after{animation-delay:1s}.gzp .is-in ol.flow li:nth-child(3)::after{animation-delay:2s}.gzp .is-in ol.flow li:nth-child(4)::after{animation-delay:3s}.gzp .is-in ol.flow li:nth-child(5)::after{animation-delay:4s}.gzp .is-in ol.flow li:nth-child(6)::after{animation-delay:5s}}
+@keyframes gzp-pulse{0%{transform:scaleX(0);opacity:1}14%{transform:scaleX(1);opacity:1}30%,100%{transform:scaleX(1);opacity:0}}
+.gzp ol.flow h4{margin:0 0 5px;font:600 15.5px/1.25 "Raleway",system-ui,sans-serif;color:var(--ink)}
+.gzp ol.flow p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.gzp .flow-out{display:flex;align-items:center;gap:12px;margin:16px 0 0;font:600 13px/1.3 "Roboto",system-ui,sans-serif;color:var(--ink)}
+.gzp .flow-out::before{content:"";flex:none;width:28px;height:2px;background:var(--ember)}
+/* views */
+.gzp .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px;max-width:none}
+.gzp .views div{padding:14px 15px;border-left:3px solid var(--ember);background:var(--paper);border-radius:0 10px 10px 0}
+.gzp .views b{display:block;font:600 14px/1.3 "Raleway",system-ui,sans-serif;color:var(--ink);margin-bottom:4px}
+.gzp .views span{font-size:13.5px;line-height:1.5;color:var(--ink2)}
+/* engine stack */
+.gzp .stack{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0;align-items:stretch;margin:0;max-width:none}
+.gzp .stack section{position:relative;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.gzp .stack section.core{background:#16212d;border-color:#16212d;color:#e9eef3;margin:0 18px}
+.gzp .stack section:not(.core)::after{content:"";position:absolute;top:50%;width:18px;height:2px;background:repeating-linear-gradient(90deg,var(--ember) 0 5px,transparent 5px 8px)}
+.gzp .stack section:first-child::after{right:-19px}
+.gzp .stack section:last-child::after{left:-19px}
+@media (prefers-reduced-motion:no-preference){.gzp .is-in .stack section:not(.core)::after{animation:gzp-dash .9s linear infinite}}
+@keyframes gzp-dash{to{background-position:8px 0}}
+.gzp .stack h4{margin:0 0 10px;font:700 11px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.gzp .stack .core h4{color:#ffb98a}
+.gzp .stack ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gzp .stack li{font-size:13.5px;line-height:1.35;padding:8px 10px;border-radius:8px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.gzp .stack .core li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#e9eef3}
+.gzp .stack li.on{border-color:rgba(232,118,43,.55);background:#fdf3ea}
+.gzp .stack li.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);margin-right:8px;vertical-align:1px}
+.gzp .stack li.next{border-style:dashed;color:var(--ink2);background:transparent}
+/* notes */
+.gzp .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 0;max-width:none;padding:0;list-style:none}
+.gzp .notes li{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.gzp .notes b{color:var(--ink);font-weight:600}
+/* closing */
+.gzp .cta{margin:46px 0 10px;padding:30px 30px 28px;border-radius:16px;color:#e9eef3;background:radial-gradient(120% 140% at 85% 0%,#5a2c14 0%,#1a2531 46%,#101820 100%);position:relative;overflow:hidden}
+.gzp .cta::before{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,130,.55),rgba(255,160,80,0) 65%)}
+.gzp .cta h3{position:relative;margin:0 0 8px;color:#fff;font-size:24px}
+.gzp .cta p{position:relative;margin:0 0 18px;color:#c9d4de;max-width:600px}
+.gzp .cta a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ember);color:#fff;font:600 14.5px/1 "Roboto",system-ui,sans-serif;text-decoration:none;transition:background-color .2s ease,transform .2s ease}
+.gzp .cta a:hover,.gzp .cta a:focus-visible{background:#ff8c3f;transform:translateY(-1px)}
+.gzp .credits{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--mute);max-width:none}
+.gzp .credits b{color:var(--ink2);font-weight:600}
+.gzp a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+/* svg motion, gated on view and on reduced motion */
+.gzp .draw{stroke-dasharray:var(--len,900);stroke-dashoffset:var(--len,900);transition:stroke-dashoffset 1.8s cubic-bezier(.3,.1,.2,1)}
+.gzp .is-in .draw{stroke-dashoffset:0}
+.gzp .rise{opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
+.gzp .is-in .rise{opacity:1;transform:none}
+.gzp .is-in .d1{transition-delay:.5s}.gzp .is-in .d2{transition-delay:1.1s}.gzp .is-in .d3{transition-delay:1.7s}
+@media (prefers-reduced-motion:reduce){.gzp .draw{stroke-dashoffset:0;transition:none}.gzp .rise,.gzp ol.flow li{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){
+  .gzp .lede{font-size:17px}
+  .gzp .hero-grid{grid-template-columns:1fr}
+  .gzp .hero figure{aspect-ratio:16/9}
+  .gzp .hero-cta{position:static;margin:12px;display:flex;justify-content:center}
+  .gzp .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gzp .stats li:nth-child(3){border-left:0;padding-left:0}
+  .gzp .stats li:nth-child(n+3){border-top:1px solid var(--line)}
+  .gzp .stats strong{font-size:25px}
+  .gzp figure.fig{padding:14px 12px 12px;margin-left:-4px;margin-right:-4px}
+  .gzp ol.flow{grid-template-columns:1fr}
+  .gzp .views,.gzp .notes{grid-template-columns:1fr}
+  .gzp .pair-grid{grid-template-columns:1fr}
+  .gzp .stack{grid-template-columns:1fr;gap:18px}
+  .gzp .stack section.core{margin:0}
+  .gzp .stack section:not(.core)::after{display:none}
+  .gzp .cta{padding:24px 20px}
+}
+.gzp .swipe{display:none}
+@media (max-width:760px){
+  .gzp .svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -12px;padding:0 12px 6px;scrollbar-width:thin}
+  .gzp .svgwrap svg{min-width:620px}
+  .gzp .swipe{display:block;margin:6px 0 0;font:600 11px/1 "Roboto",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+}
+</style>
+
+<div class="gzp">
+
+<div class="hero">
+  <div class="hero-grid">
+    <figure><img src="/images/gazand/glare-scene.webp" alt="A rebuilt intersection crash at sunset: two vehicles on a Texas road, with the low sun hazing the sky ahead" width="1600" height="746"><figcaption><i style="background:#ffb070"></i>Sun glare</figcaption></figure>
+    <figure><img src="/images/gazand/hydro-scene.webp" alt="A rebuilt hydroplaning crash: an SUV losing grip on a wet divided highway in the rain, with spray behind it" width="1600" height="684"><figcaption><i style="background:#8cc8ef"></i>Hydroplaning</figcaption></figure>
+  </div>
+  <a class="hero-cta" href="https://gazand.vercel.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
+</div>
+
+<p class="lede">A crash record is a row: a date, a time, a place, a handful of codes, and a few lines written by the officer at the scene. A state collects hundreds of thousands of them every year. Safety analysis usually reads them as counts on a map or bars in a chart. What the rows rarely give back is the crash itself: where each vehicle was, what the driver could see, and what the road and the sky were doing at that minute.</p>
+
+<p><strong>Gazand is an engine built to give that back.</strong> It reads a crash dataset and rebuilds each crash as a scene: the road as it is built, the vehicles and their paths, the sun or the rain at that minute, and the analysis that goes with it. You can watch a crash from above, sit in the driver's seat, or read it as a diagram. Then you can step back to the map and see the same crash among thousands of others.</p>
+
+<p class="name-note">The name is Persian: <em>gazand</em> (گزند) means harm.</p>
+
+<ul class="stats" data-count>
+  <li><strong data-to="122000" data-fmt="k">122k+</strong><span>Texas crashes rebuilt as scenes</span></li>
+  <li><strong>2017&ndash;2025</strong><span>nine years of state crash records</span></li>
+  <li><strong data-to="2">2</strong><span>case studies: sun glare and hydroplaning</span></li>
+  <li><strong data-to="3">3</strong><span>views of every crash: scene, driver, diagram</span></li>
+</ul>
+
+<span class="eyebrow">The gap</span>
+<h2>Why a scene, and not another chart</h2>
+
+<p>Crash analysis today happens at two ends. At one end, a reconstruction expert spends days on a single crash and produces a detailed, defensible account of it. At the other, analytics platforms summarize thousands of crashes as rates, hot spots and trends, but cannot show any one of them. Between the two ends there is little: a safety engineer who finds a cluster of crashes on a corridor has no quick way to see what happened in each one.</p>
+
+<figure class="fig" data-reveal>
+<div class="svgwrap"><svg viewBox="0 0 720 300" role="img" aria-labelledby="g1t g1d">
+  <title id="g1t">Where Gazand sits</title>
+  <desc id="g1d">A chart with the number of crashes in one analysis on the horizontal axis, from one to one hundred thousand, and the detail per crash on the vertical axis. Crash reconstruction sits at high detail and one to ten crashes. Crash analytics sits at low detail and one thousand to one hundred thousand crashes. Gazand spans the chart just below reconstruction: a 3D scene for every crash, at every scale.</desc>
+  <defs>
+    <linearGradient id="g1band" x1="0" x2="1"><stop offset="0" stop-color="#e8762b" stop-opacity=".22"/><stop offset="1" stop-color="#e8762b" stop-opacity=".5"/></linearGradient>
+  </defs>
+  <g stroke="#c9d1d9" stroke-width="1">
+    <line x1="80" y1="250" x2="690" y2="250"/><line x1="80" y1="250" x2="80" y2="24"/>
+    <g stroke-dasharray="2 4" stroke="#e1e6eb"><line x1="202" y1="250" x2="202" y2="30"/><line x1="324" y1="250" x2="324" y2="30"/><line x1="446" y1="250" x2="446" y2="30"/><line x1="568" y1="250" x2="568" y2="30"/></g>
+  </g>
+  <g class="t-ax" text-anchor="middle">
+    <text x="80" y="270">1</text><text x="202" y="270">10</text><text x="324" y="270">100</text><text x="446" y="270">1,000</text><text x="568" y="270">10,000</text><text x="690" y="270">100,000</text>
+    <text x="385" y="292" class="t-sm">Crashes in one analysis</text>
+  </g>
+  <text class="t-sm" transform="translate(30 140) rotate(-90)" text-anchor="middle">Detail per crash</text>
+  <text class="t-sm" x="72" y="44" text-anchor="end">high</text><text class="t-sm" x="72" y="244" text-anchor="end">low</text>
+  <g class="rise">
+    <rect x="94" y="34" width="150" height="56" rx="12" fill="#eef3f8" stroke="#a9bccd"/>
+    <text class="t-lb" x="169" y="58" text-anchor="middle">Reconstruction</text>
+    <text class="t-sm" x="169" y="77" text-anchor="middle">one crash, by an expert</text>
+  </g>
+  <g class="rise d1">
+    <rect x="452" y="176" width="226" height="56" rx="12" fill="#eef3f8" stroke="#a9bccd"/>
+    <text class="t-lb" x="565" y="200" text-anchor="middle">Crash analytics</text>
+    <text class="t-sm" x="565" y="219" text-anchor="middle">thousands, as counts and rates</text>
+  </g>
+  <rect class="rise d2" x="90" y="104" width="592" height="40" rx="20" fill="url(#g1band)" stroke="#e8762b" stroke-opacity=".6"/>
+  <path class="draw d2" style="--len:600" d="M110 124 H662" stroke="#c4561a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g class="rise d3">
+    <circle cx="662" cy="124" r="5" fill="#c4561a"/>
+    <text class="t-em" x="386" y="129" text-anchor="middle" style="paint-order:stroke;stroke:#fbfaf7;stroke-width:5px">Gazand: a 3D scene for every crash, at the scale of a dataset</text>
+  </g>
+</svg></div>
+<p class="swipe" aria-hidden="true">Swipe to see the whole figure &#8594;</p>
+<figcaption><b>Figure 1.</b> Gazand fills the space between the two. Each crash becomes a 3D scene with its own analysis, though not a forensic reconstruction, and this happens across a whole dataset, so an analyst can move between a pattern and the crashes inside it.</figcaption>
+</figure>
+
+<span class="eyebrow">The engine</span>
+<h2>From a row to a scene</h2>
+
+<p>Gazand starts from what a crash record already holds. Coded fields give the time, place, manner of collision, lighting, surface and weather. The officer's account adds what the codes leave out: which vehicle turned, which lane it was in, what it struck and where it stopped. The engine brings these together with the road and the environment, and builds the crash in six stages.</p>
+
+<ul class="record" aria-label="What one crash record holds">
+  <li class="k">One record</li><li>Date &amp; time</li><li>Location</li><li>Manner of collision</li><li>Light</li><li>Surface</li><li>Weather</li><li>Vehicles &amp; people</li><li class="narr">&ldquo;Officer's account&rdquo;</li>
+</ul>
+
+<figure class="fig" data-reveal style="background:#fff">
+<ol class="flow">
+  <li><h4>Read the record</h4><p>Codes and the officer's account become a structured script: who moved where, in which lane, how they collided and where they came to rest.</p></li>
+  <li><h4>Place it on the road</h4><p>The crash is matched to the right road, carriageway and direction of travel, not only to a point on a map.</p></li>
+  <li><h4>Build the road</h4><p>Lanes, medians, turn bays, markings, signals, signs and terrain come from state road inventories and open map data.</p></li>
+  <li><h4>Set the sky</h4><p>The sun is placed for that exact minute and place. For wet-weather crashes, the rain of that hour comes from the nearest weather station.</p></li>
+  <li><h4>Move and collide</h4><p>Vehicles follow drivable paths into the collision, then slide to rest within physical limits.</p></li>
+  <li><h4>Check and explain</h4><p>Each scene is tested against its own record and for physical plausibility, and it carries a confidence label that says how sure it is.</p></li>
+</ol>
+<p class="flow-out">A replayable 3D scene and an analysis notebook, for every crash in the dataset.</p>
+<figcaption><b>Figure 2.</b> The six stages, in outline. Each stage writes down what it assumed, so the notebook can show which inputs were measured and which were defaults.</figcaption>
+</figure>
+
+<p>Each crash opens in three views that share one clock:</p>
+<div class="views">
+  <div><b>Scene</b><span>The crash from above, on its real road, with a timeline you can scrub second by second.</span></div>
+  <div><b>Driver</b><span>The view from the driver's seat, including what the sun or the rain did to it.</span></div>
+  <div><b>Diagram</b><span>A clean plan view in the form a crash report would use, with paths, impact and rest.</span></div>
+</div>
+
+<span class="eyebrow">Case study 1</span>
+<h2>Driving into a low sun</h2>
+
+<p>When the sun sits low and straight ahead, it can drop below a car's visor and into the driver's eyes. Texas crash records hold <strong>24,778 crashes from 2017 to 2025</strong> in which sun glare played a part. Gazand places each one under the sun of its own minute and asks two questions: how high was the sun, and how far was it from the driver's line of travel?</p>
+
+<figure class="fig" data-reveal>
+<div class="svgwrap"><svg viewBox="0 0 720 300" role="img" aria-labelledby="g3t g3d">
+  <title id="g3t">The glare window</title>
+  <desc id="g3d">A side view of a driver looking down the road. A line from the driver's eye along the lower edge of the sun visor marks the top of the glare window, and the horizon marks the bottom. The sun moves down its arc toward the horizon and enters the window, where it shines under the visor into the driver's eyes. A plan view on the right shows the angle between the car's heading and the direction of the sun.</desc>
+  <defs>
+    <linearGradient id="g3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#fde7d2"/></linearGradient>
+    <linearGradient id="g3win" x1="0" x2="1"><stop offset="0" stop-color="#e8762b" stop-opacity=".05"/><stop offset="1" stop-color="#e8762b" stop-opacity=".32"/></linearGradient>
+    <radialGradient id="g3sun"><stop offset="0" stop-color="#fff6df"/><stop offset=".45" stop-color="#ffc27a"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
+    <clipPath id="g3clip"><rect x="20" y="20" width="440" height="230" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#g3clip)">
+    <rect x="20" y="20" width="440" height="230" fill="url(#g3sky)"/>
+    <path d="M148 162 L460 162 L460 61 Z" fill="url(#g3win)"/>
+    <rect x="20" y="206" width="440" height="44" fill="#5d6772"/>
+    <path d="M20 228 H460" stroke="#f4d35e" stroke-width="2" stroke-dasharray="14 12"/>
+    <g id="g3sunG">
+      <circle r="30" fill="url(#g3sun)"/><circle r="10" fill="#fff4d6"/>
+      <animateMotion dur="9s" repeatCount="indefinite" path="M418 32 Q440 96 432 150" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/>
+    </g>
+  </g>
+  <rect x="20" y="20" width="440" height="230" rx="10" fill="none" stroke="#dde3e9"/>
+  <g>
+    <path d="M36 206 V188 Q36 176 50 174 L92 170 L112 147 Q116 143 124 143 L154 143 Q161 143 166 148 L188 170 L216 174 Q228 176 228 190 V206 Z" fill="#26323f"/>
+    <path d="M158 149 L180 170 L150 170 L150 149 Z" fill="#9fb0c0" opacity=".85"/>
+    <path d="M120 149 L104 170 L142 170 L142 149 Z" fill="#9fb0c0" opacity=".55"/>
+    <rect x="146" y="147" width="18" height="4" rx="1.5" fill="#0f1720"/>
+    <circle cx="148" cy="162" r="4" fill="#ffd9a8" stroke="#0f1720" stroke-width="1.4"/>
+    <circle cx="74" cy="206" r="13" fill="#0f1720"/><circle cx="74" cy="206" r="5" fill="#6d7884"/>
+    <circle cx="190" cy="206" r="13" fill="#0f1720"/><circle cx="190" cy="206" r="5" fill="#6d7884"/>
+  </g>
+  <path class="draw" style="--len:330" d="M148 162 L458 61" stroke="#c4561a" stroke-width="1.8" fill="none" stroke-dasharray="6 5"/>
+  <path d="M148 162 L458 162" stroke="#4a5866" stroke-width="1.2" fill="none" stroke-dasharray="3 4"/>
+  <g class="rise d1">
+    <text class="t-em" x="262" y="114" transform="rotate(-18 262 114)">visor edge</text>
+    <text class="t-sm" x="300" y="178" style="fill:#4a5866">eye level, toward the horizon</text>
+    <text class="t-lb" x="262" y="152" style="fill:#9a4513">glare window</text>
+  </g>
+  <g transform="translate(500 20)">
+    <rect width="200" height="230" rx="10" fill="#fff" stroke="#dde3e9"/>
+    <text class="t-sm" x="16" y="24" style="font-weight:600;letter-spacing:.12em">PLAN VIEW</text>
+    <rect x="86" y="40" width="28" height="176" fill="#5d6772" rx="2"/>
+    <path d="M100 46 V210" stroke="#f4d35e" stroke-width="1.5" stroke-dasharray="8 7"/>
+    <path d="M100 176 L91 196 L109 196 Z" fill="#26323f"/>
+    <path class="draw" style="--len:150" d="M100 176 L100 52" stroke="#1565a7" stroke-width="2.2" fill="none" marker-end="url(#g3arr)"/>
+    <path class="draw d1" style="--len:150" d="M100 176 L152 64" stroke="#c4561a" stroke-width="2.2" fill="none"/>
+    <circle class="rise d1" cx="156" cy="56" r="9" fill="#ffc27a" stroke="#e8762b"/>
+    <path class="rise d2" d="M100 128 A48 48 0 0 1 120 132" stroke="#4a5866" stroke-width="1.5" fill="none"/>
+    <g class="rise d2"><text class="t-sm" x="16" y="226" style="fill:#4a5866">sun off heading</text><text class="t-sm" x="128" y="120" style="fill:#4a5866">&#952;</text></g>
+    <text class="t-sm" x="16" y="44" style="fill:#1565a7">heading</text>
+  </g>
+  <defs><marker id="g3arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1565a7"/></marker></defs>
+</svg></div>
+<p class="swipe" aria-hidden="true">Swipe to see the whole figure &#8594;</p>
+<figcaption><b>Figure 3.</b> The glare window. A sun lower than the visor edge but above the horizon reaches the driver's eyes, and the risk is greatest when it also sits close to the line of travel. Gazand computes both for the exact minute, place and heading of each crash.</figcaption>
+</figure>
+
+<p>The notebook for each crash then shows the sun's height and its angle off the heading at that minute, whether the sun was under the visor edge, a calendar of the dates and times of year when that stretch of road points into the sun, and the driver's view with the glare drawn in. On the map, crashes where the driver was heading into a low sun stand apart from the rest, and a small wedge on each one points toward the sun.</p>
+
+<figure class="pair">
+  <div class="pair-grid">
+    <div><img src="/images/gazand/glare-scene.webp" alt="Scene view of a sun-glare crash at an intersection: an SUV and a pickup under a low evening sun" loading="lazy" width="1600" height="746"><span>Scene</span></div>
+    <div><img src="/images/gazand/glare-driver.webp" alt="Driver's view of the same crash: the low sun shines in below the visor and washes out the road ahead" loading="lazy" width="1600" height="666"><span>Driver's seat</span></div>
+  </div>
+  <figcaption><b>Figure 4.</b> One sun-glare crash in two views. Left: the scene from above, a few seconds before the impact. Right: the same moment from the driver's seat, with the sun below the visor and the road ahead washed out by the glare.</figcaption>
+</figure>
+
+<span class="eyebrow">Case study 2</span>
+<h2>Hydroplaning in the rain</h2>
+
+<p>A tire hydroplanes when water on the road builds up faster than the tread can push it aside, and the tire rides on the water instead of the pavement. Whether that happens depends on how hard it was raining, how water drains off that road, the state of the tires and the speed. Texas crash records hold <strong>100,520 hydroplaning crashes from 2017 to 2025</strong>, and Gazand maps 99,103 of them.</p>
+
+<figure class="fig" data-reveal>
+<div class="svgwrap"><svg viewBox="0 0 720 290" role="img" aria-labelledby="g5t g5d">
+  <title id="g5t">How rain turns into risk</title>
+  <desc id="g5d">On the left, a cross-section of a road in the rain: water flows across the sloped pavement and builds into a film that is deepest at the low edge, with a tire riding on it. On the right, a chart against rain intensity: as the rain grows heavier, the water film grows deeper and the speed at which a tire can start to lose contact falls. Once that speed falls below the speed limit, the road is at risk.</desc>
+  <defs>
+    <linearGradient id="g5w" x1="0" x2="1"><stop offset="0" stop-color="#8cc8ef" stop-opacity=".35"/><stop offset="1" stop-color="#2b7fae" stop-opacity=".85"/></linearGradient>
+    <clipPath id="g5c"><rect x="20" y="20" width="320" height="250" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#g5c)">
+    <rect x="20" y="20" width="320" height="250" fill="#eef3f8"/>
+    <g stroke="#7fb3d5" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+      <path d="M60 30 l-6 18 M110 50 l-6 18 M160 26 l-6 18 M210 46 l-6 18 M260 30 l-6 18 M310 52 l-6 18 M85 80 l-6 18 M135 96 l-6 18 M185 76 l-6 18 M235 98 l-6 18 M285 82 l-6 18">
+        <animateTransform attributeName="transform" type="translate" from="0 -40" to="-12 60" dur="1.1s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <path d="M20 196 L340 226 L340 270 L20 270 Z" fill="#5d6772"/>
+    <path d="M20 196 L340 226 L340 270 L20 270 Z" fill="none" stroke="#4a5562"/>
+    <path fill="url(#g5w)">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite" values="M20 196 L340 226 L340 223 L20 195 Z;M20 196 L340 226 L340 210 L20 192 Z;M20 196 L340 226 L340 210 L20 192 Z;M20 196 L340 226 L340 223 L20 195 Z" keyTimes="0;.45;.8;1"/>
+    </path>
+    <g transform="translate(232 171)">
+      <circle r="44" fill="#1d2630"/><circle r="27" fill="#6d7884"/><circle r="9" fill="#1d2630"/>
+      <animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="232 171;232 160;232 160;232 171" keyTimes="0;.45;.8;1"/>
+    </g>
+    <path d="M60 236 C120 238 220 246 320 256" stroke="#c9d1d9" stroke-width="1.5" fill="none" marker-end="url(#g5a)"/>
+  </g>
+  <rect x="20" y="20" width="320" height="250" rx="10" fill="none" stroke="#dde3e9"/>
+  <text class="t-sm" x="34" y="262" style="fill:#e7edf3">cross slope</text>
+  <text class="t-lb" x="34" y="44">water film</text>
+  <text class="t-sm" x="34" y="60">deepest at the low edge</text>
+  <defs><marker id="g5a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c9d1d9"/></marker></defs>
+  <g transform="translate(380 20)">
+    <line x1="40" y1="220" x2="320" y2="220" stroke="#c9d1d9"/><line x1="40" y1="220" x2="40" y2="10" stroke="#c9d1d9"/>
+    <text class="t-sm" x="180" y="244" text-anchor="middle">Rain at the hour &#8594;</text>
+    <path d="M40 118 H320" stroke="#4a5866" stroke-width="1.3" stroke-dasharray="5 5"/>
+    <text class="t-sm" x="316" y="111" text-anchor="end" style="fill:#4a5866">speed limit</text>
+    <rect class="rise d2" x="214" y="10" width="106" height="210" fill="#e8762b" fill-opacity=".1"/>
+    <path class="draw" style="--len:330" d="M44 214 C110 200 170 150 214 112 S290 46 318 30" stroke="#2b7fae" stroke-width="2.6" fill="none"/>
+    <path class="draw d1" style="--len:330" d="M44 36 C110 46 170 82 214 118 S290 178 318 196" stroke="#c4561a" stroke-width="2.6" fill="none"/>
+    <g class="rise d1"><text class="t-lb" x="56" y="206" style="fill:#2b7fae">water depth</text><text class="t-lb" x="56" y="30" style="fill:#c4561a">onset speed</text></g>
+    <g class="rise d3"><text class="t-em" x="267" y="236" text-anchor="middle">at risk</text></g>
+  </g>
+</svg></div>
+<p class="swipe" aria-hidden="true">Swipe to see the whole figure &#8594;</p>
+<figcaption><b>Figure 5.</b> How rain turns into risk, in concept. Heavier rain on a road that drains slowly builds a deeper water film, and the speed at which a worn tire can start to lose contact falls. In heavy rain, the estimated onset speed can fall below the posted limit.</figcaption>
+</figure>
+
+<p>For each crash, Gazand finds the rain at the crash hour from the nearest airport weather station; this covers about two-thirds of the crashes, and the rest use a typical rate for the weather the officer coded. It estimates how deep the water ran across that road from its slope, width and surface texture, and the speed at which a worn tire can begin to hydroplane, shown next to the speed limit for context. A road-surface panel marks every one of these inputs as measured or default. The replay then puts the rain, the wet pavement, the spray and the loss of control on screen.</p>
+
+<figure class="pair">
+  <div class="pair-grid">
+    <div><img src="/images/gazand/hydro-scene.webp" alt="Scene view of a hydroplaning crash: an SUV losing grip on a wet divided highway in the rain, with spray behind it" loading="lazy" width="1600" height="684"><span>Scene</span></div>
+    <div><img src="/images/gazand/hydro-driver.webp" alt="Driver's view on the same wet highway, with the sun reflected on the wet road surface" loading="lazy" width="1600" height="604"><span>Driver's seat</span></div>
+  </div>
+  <figcaption><b>Figure 6.</b> One hydroplaning crash in two views: the vehicle losing grip on the wet highway, seen from above, and the wet road from the driver's seat, where reflected light adds to the difficulty.</figcaption>
+</figure>
+
+<span class="eyebrow">Beyond Texas</span>
+<h2>One engine, any crash data</h2>
+
+<p>Sun glare and hydroplaning in Texas are the first two case studies, not the limits of the engine. Gazand separates three things. The <strong>data</strong> comes in through an adapter, so the engine knows no particular state or file format. The <strong>engine</strong> builds roads, motion, collisions and checks, the same way for every crash. A <strong>lens</strong> is a research question placed on top: it adds the environment and the analysis that question needs.</p>
+
+<figure class="fig" data-reveal style="background:#fff">
+<div class="stack">
+  <section><h4>Data</h4><ul><li class="on">Texas crash records (CRIS)</li><li class="next">Other states' crash files</li><li class="next">Research and agency datasets</li><li>Any subset: a county, a corridor, a year, a severity, a manner of collision</li></ul></section>
+  <section class="core"><h4>Gazand engine</h4><ul><li>Road and junction builder</li><li>Paths, motion and collision</li><li>Checks and confidence</li><li>Scene, driver and diagram views</li><li>Map of every crash</li></ul></section>
+  <section><h4>Lenses</h4><ul><li class="on">Sun glare</li><li class="on">Hydroplaning</li><li class="next">Work zones</li><li class="next">Pedestrians at night</li><li class="next">Wrong-way driving</li></ul></section>
+</div>
+<figcaption><b>Figure 7.</b> Data, engine and lenses. The two case studies use the Texas adapter and two lenses. A new dataset needs a new adapter, and a new research question needs a new lens; the engine in the middle stays the same.</figcaption>
+</figure>
+
+<p>Because every crash becomes a scene, any filter becomes a set of scenes. An agency could open all night-time pedestrian crashes on one arterial, all wet-weather crashes on one interchange, or all fatal crashes in one county, and step from the map into each one. The aim is a tool that moves between the pattern and the single crash in both directions.</p>
+
+<span class="eyebrow">Limits</span>
+<h2>Honest about what it knows</h2>
+
+<p>A crash record does not hold everything a reconstruction needs, and Gazand is built to say so instead of hiding it.</p>
+<ul class="notes">
+  <li><b>Illustrative, not forensic.</b> Each scene is reconstructed from the record. It is a way to see and compare crashes, not a substitute for an investigation at the site.</li>
+  <li><b>Speeds are rarely recorded.</b> Where the record gives no speed, the replay uses the posted limit and textbook values, and the notebook says so.</li>
+  <li><b>Measured or default.</b> Every input that shapes a result, from rain to road texture, is marked as measured or as a default value.</li>
+  <li><b>A confidence label on every scene.</b> Scenes that disagree with their own record, or with physics, are flagged rather than smoothed over.</li>
+</ul>
+
+<span class="eyebrow">Next</span>
+<h2>Where it goes</h2>
+
+<p>Gazand is in active development. The next steps are more lenses, crash data from more states, and an editor in which an analyst can change a speed, a reaction time or the road friction and watch the outcome change. The long-term goal is simple to state: any crash dataset, opened as a set of scenes that people can see, question and learn from.</p>
+
+<div class="cta">
+  <h3>See the crashes for yourself</h3>
+  <p>Open the Texas case studies, pick a county, and step into any of more than 120,000 rebuilt crashes, under the sun or in the rain.</p>
+  <a href="https://gazand.vercel.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
+</div>
+
+<p class="credits"><b>Data.</b> Crash records: Texas Department of Transportation, Crash Records Information System (CRIS), used for non-commercial research. Roads: TxDOT Roadway Inventory and OpenStreetMap contributors. Terrain: USGS 3DEP and other sources via the AWS Terrain Tiles open dataset. Rain: Automated Surface Observing System records from the Iowa Environmental Mesonet. Base map: OpenFreeMap and OpenMapTiles. The public case studies show no state crash numbers and no officer report text.</p>
+
+</div>
+
+<script>
+(function(){
+  var root=document.querySelector('.gzp'); if(!root) return;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var figs=[].slice.call(root.querySelectorAll('[data-reveal]'));
+  if(still||!('IntersectionObserver' in window)){figs.forEach(function(f){f.classList.add('is-in');});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.25});figs.forEach(function(f){io.observe(f);});}
+  if(still){[].forEach.call(root.querySelectorAll('svg'),function(s){if(s.pauseAnimations)s.pauseAnimations();});}
+  var stats=root.querySelector('[data-count]');
+  if(stats&&!still&&'IntersectionObserver' in window){
+    var nums=[].slice.call(stats.querySelectorAll('[data-to]'));
+    var fmt=function(el,v){el.textContent=el.dataset.fmt==='k'?Math.round(v/1000)+'k+':String(Math.round(v));};
+    nums.forEach(function(el){fmt(el,0);});
+    var so=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;so.disconnect();var t0=performance.now();
+      (function tick(t){var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);nums.forEach(function(el){fmt(el,e*Number(el.dataset.to));});if(p<1)requestAnimationFrame(tick);})(t0);},{threshold:.6});
+    so.observe(stats);
+  }
+})();
+</script>
+{{< /rawhtml >}}

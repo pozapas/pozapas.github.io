@@ -1,0 +1,128 @@
+<!-- Gazand reel: a four-shot loop from the live app (statewide map, a sun-glare scene, the driver's view,
+     a hydroplaning scene). Self-contained styles, markup and behaviour. Still under reduced motion. -->
+<style>
+.gzr{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;isolation:isolate;
+  background:#0c131c;box-shadow:0 22px 52px -24px rgba(8,16,28,.85),0 0 0 1px rgba(255,190,120,.14);color:#fff;text-decoration:none}
+.gzr:focus-visible{outline:3px solid var(--focus,#f59e0b);outline-offset:3px}
+.gzr-shot{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.gzr-shot.is-on{opacity:1}
+.gzr-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.gzr-shot.is-on img{animation:gzr-push 5.6s ease-out both}
+.gzr-shot[data-kind="map"] img{object-position:56% 46%}
+@keyframes gzr-push{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+/* shade so the type reads on any shot */
+.gzr::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,12,20,.55) 0%,rgba(6,12,20,0) 26%,rgba(6,12,20,0) 58%,rgba(6,12,20,.78) 100%)}
+/* map shot: a scan line reads the records */
+.gzr-scan{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(255,170,80,0) 0%,rgba(255,170,80,.0) 44%,rgba(255,176,90,.38) 49.6%,rgba(255,236,200,.9) 50%,rgba(255,176,90,.38) 50.4%,rgba(255,170,80,0) 56%);
+  background-size:220% 100%;mix-blend-mode:multiply}
+.gzr-shot[data-kind="map"].is-on .gzr-scan{opacity:1;animation:gzr-scan 4.6s cubic-bezier(.45,.05,.3,1) both}
+@keyframes gzr-scan{from{background-position:110% 0}to{background-position:-10% 0}}
+.gzr-fields{position:absolute;left:4.5%;top:22%;z-index:3;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.gzr-fields span{font:600 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1c2a38;
+  background:rgba(255,255,255,.86);border:1px solid rgba(16,42,62,.18);border-radius:999px;padding:5px 9px 5px 8px;width:max-content;
+  opacity:0;transform:translateX(-8px);box-shadow:0 4px 12px -6px rgba(16,42,62,.45)}
+.gzr-fields span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e8762b;margin-right:7px;vertical-align:1px}
+.gzr-shot[data-kind="map"].is-on .gzr-fields span{animation:gzr-field .5s ease-out both}
+.gzr-fields span:nth-child(2){animation-delay:.35s!important}.gzr-fields span:nth-child(3){animation-delay:.7s!important}
+.gzr-fields span:nth-child(4){animation-delay:1.05s!important}.gzr-fields span:nth-child(5){animation-delay:1.4s!important}
+@keyframes gzr-field{to{opacity:1;transform:none}}
+/* sun shots: a slow bloom where the sun sits */
+.gzr-bloom{position:absolute;z-index:1;pointer-events:none;width:46%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,236,196,.85) 0%,rgba(255,196,120,.38) 28%,rgba(255,170,90,0) 68%);mix-blend-mode:screen;opacity:0}
+.gzr-shot.is-on .gzr-bloom{animation:gzr-bloom 5.6s ease-in-out both}
+@keyframes gzr-bloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}45%{opacity:.95}100%{opacity:.7;transform:translate(-50%,-50%) scale(1.08)}}
+/* rain shot: falling streaks */
+.gzr-rain{position:absolute;inset:-20% 0 0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(103deg,rgba(220,232,245,0) 0 11px,rgba(220,232,245,.55) 11px 12px,rgba(220,232,245,0) 12px 23px);
+  background-size:100% 140px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 75%,transparent)}
+.gzr-shot.is-on .gzr-rain{animation:gzr-rain .5s linear infinite}
+@keyframes gzr-rain{from{background-position:0 0}to{background-position:-30px 140px}}
+/* chrome */
+.gzr-top{position:absolute;left:14px;right:14px;top:12px;z-index:4;display:flex;align-items:center;gap:12px}
+.gzr-mark{font:700 12px/1 "Roboto",system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.gzr-mark b{color:#ffb070;font-weight:700}
+.gzr-steps{flex:1;display:flex;gap:5px;margin:0;padding:0;list-style:none}
+.gzr-steps li{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.gzr-steps li i{display:block;height:100%;width:0;background:#fff;border-radius:inherit}
+.gzr-steps li.is-done i{width:100%}
+.gzr-steps li.is-on i{animation:gzr-fill var(--gzr-dur,5.6s) linear both}
+.gzr.is-paused .gzr-steps li.is-on i,.gzr.is-paused .gzr-shot.is-on img{animation-play-state:paused}
+@keyframes gzr-fill{to{width:100%}}
+.gzr-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.gzr-cap p{margin:0;font:500 15px/1.3 "Raleway",system-ui,sans-serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45);max-width:34ch}
+.gzr-cap p small{display:block;font:600 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffc58f;margin-bottom:6px}
+.gzr-cap p span{display:block;transition:opacity .5s ease,transform .5s ease}
+.gzr-cap p.is-swap span{opacity:0;transform:translateY(5px)}
+.gzr-go{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;
+  font:600 12.5px/1 "Roboto",system-ui,sans-serif;color:#fff;background:rgba(10,18,28,.5);border:1px solid rgba(255,255,255,.32);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .2s ease,transform .2s ease}
+.gzr:hover .gzr-go,.gzr:focus-visible .gzr-go{background:#e8762b;border-color:#e8762b;transform:translateY(-1px)}
+@media (max-width:560px){.gzr-top{left:10px;right:10px;top:9px;gap:9px}.gzr-mark{font-size:10.5px;letter-spacing:.18em}
+  .gzr-cap{left:11px;right:11px;bottom:10px}.gzr-cap p{font-size:13px}.gzr-go{display:none}.gzr-fields{top:19%;gap:4px}.gzr-fields span{font-size:9px;padding:4px 8px}.gzr-fields span:nth-child(n+4){display:none}}
+@media (prefers-reduced-motion:reduce){
+  .gzr-shot,.gzr-cap p span{transition:none}
+  .gzr-shot.is-on img,.gzr-shot .gzr-scan,.gzr-shot .gzr-bloom,.gzr-shot .gzr-rain,.gzr-steps li.is-on i{animation:none!important}
+  .gzr-shot.is-on .gzr-bloom{opacity:.7}.gzr-fields span{opacity:1!important;transform:none!important;animation:none!important}
+  .gzr-steps li.is-on i{width:100%}}
+</style>
+<a class="gzr" data-gzr href="https://gazand.vercel.app/" target="_blank" rel="noopener"
+   aria-label="Open the Gazand case studies: Texas sun-glare and hydroplaning crashes rebuilt in 3D (opens in a new tab)">
+  <div class="gzr-shot is-on" data-kind="map" data-label="Read the record" data-text="Texas crash records, read and placed on the map">
+    <img src="{{ "/images/gazand/map.webp" | relURL }}" alt="" width="1600" height="1249" decoding="async">
+    <div class="gzr-scan"></div>
+    <div class="gzr-fields" aria-hidden="true"><span>Time</span><span>Heading</span><span>Lanes</span><span>Light</span><span>Surface</span></div>
+  </div>
+  <div class="gzr-shot" data-kind="sun" data-label="Sun glare · the scene" data-text="Rebuilt on its real road, under the sun of that minute">
+    <img src="{{ "/images/gazand/glare-scene.webp" | relURL }}" alt="" width="1600" height="746" loading="lazy" decoding="async">
+    <div class="gzr-bloom" style="left:50%;top:2%"></div>
+  </div>
+  <div class="gzr-shot" data-kind="sun" data-label="Sun glare · driver's seat" data-text="What the driver saw, with the sun under the visor">
+    <img src="{{ "/images/gazand/glare-driver.webp" | relURL }}" alt="" width="1600" height="666" loading="lazy" decoding="async">
+    <div class="gzr-bloom" style="left:44%;top:30%"></div>
+  </div>
+  <div class="gzr-shot" data-kind="rain" data-label="Hydroplaning · the scene" data-text="The rain of that hour, on a wet road that lost its grip">
+    <img src="{{ "/images/gazand/hydro-scene.webp" | relURL }}" alt="" width="1600" height="684" loading="lazy" decoding="async">
+    <div class="gzr-rain"></div>
+    <div class="gzr-bloom" style="left:51%;top:14%"></div>
+  </div>
+  <div class="gzr-top" aria-hidden="true">
+    <span class="gzr-mark">Gaz<b>and</b></span>
+    <ol class="gzr-steps"><li class="is-on"><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+  </div>
+  <div class="gzr-cap" aria-hidden="true">
+    <p><small>Read the record</small><span>Texas crash records, read and placed on the map</span></p>
+    <span class="gzr-go">Open <span>&#8599;</span></span>
+  </div>
+</a>
+<script>
+(function(){
+  var reel=document.querySelector('[data-gzr]'); if(!reel) return;
+  var shots=[].slice.call(reel.querySelectorAll('.gzr-shot')), steps=[].slice.call(reel.querySelectorAll('.gzr-steps li'));
+  var cap=reel.querySelector('.gzr-cap p'), small=cap.querySelector('small'), line=cap.querySelector('span');
+  var DUR=5600, i=0, t=null, left=DUR, started=0, hover=false, seen=false;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    shots[i].classList.remove('is-on'); i=n; shots[i].classList.add('is-on');
+    steps.forEach(function(s,k){s.classList.toggle('is-done',k<i);s.classList.toggle('is-on',k===i);
+      var b=s.querySelector('i'); b.style.animation='none'; void b.offsetWidth; b.style.animation='';});
+    var img=shots[i].querySelector('img'); img.style.animation='none'; void img.offsetWidth; img.style.animation='';
+    cap.classList.add('is-swap');
+    setTimeout(function(){small.textContent=shots[i].dataset.label;line.textContent=shots[i].dataset.text;cap.classList.remove('is-swap');},260);
+  }
+  function run(ms){clearTimeout(t);started=Date.now();left=ms;t=setTimeout(function(){show((i+1)%shots.length);run(DUR);},ms);}
+  function pause(){if(!t)return;clearTimeout(t);t=null;left=Math.max(0,left-(Date.now()-started));reel.classList.add('is-paused');}
+  function resume(){if(t||hover||!seen||still||document.hidden)return;reel.classList.remove('is-paused');run(left);}
+  if(still){show(1);return;}
+  reel.addEventListener('mouseenter',function(){hover=true;pause();});
+  reel.addEventListener('mouseleave',function(){hover=false;resume();});
+  reel.addEventListener('focusin',function(){hover=true;pause();});
+  reel.addEventListener('focusout',function(){hover=false;resume();});
+  document.addEventListener('visibilitychange',function(){document.hidden?pause():resume();});
+  reel.classList.add('is-paused');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;seen?resume():pause();});},{threshold:.35}).observe(reel);
+  } else {seen=true;resume();}
+})();
+</script>

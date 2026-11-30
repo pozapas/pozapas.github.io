@@ -7,7 +7,7 @@
       {{ with .Description }}<p class="article-description">{{ . }}</p>{{ end }}
       {{ if not .Date.IsZero }}<p class="article-meta">{{ .Date.Format "January 2, 2006" }}{{ with .Params.author }} · {{ . }}{{ end }}</p>{{ end }}
     </header>
-    {{ with .Params.image }}<img class="article-lead-image" src="{{ . | relURL }}" alt="" aria-hidden="true">{{ end }}
+    {{ if not .Params.hide_lead }}{{ with .Params.image }}<img class="article-lead-image" src="{{ . | relURL }}" alt="" aria-hidden="true">{{ end }}{{ end }}
     <div class="article-content">
       {{ .Content }}
     </div>
