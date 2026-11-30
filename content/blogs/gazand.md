@@ -20,7 +20,9 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 <style>
 .gzp{--ink:#1c2a38;--ink2:#4a5866;--mute:#7b8794;--line:#dde3e9;--ember:#e8762b;--ember-d:#b4531a;--sky:#1565a7;--rain:#2b7fae;--paper:#fbfaf7}
 .gzp *{box-sizing:border-box}
-.gzp p{max-width:740px}
+.gzp p,.gzp .lede,.gzp figure figcaption{max-width:none!important}
+.article-header{max-width:none}
+.article-header .article-description{max-width:none}
 .gzp .lede{font-size:19px;line-height:1.65;color:var(--ink);max-width:760px}
 .gzp h2{scroll-margin-top:90px}
 .gzp .eyebrow{display:block;font:600 12px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-d);margin:3.2em 0 -1.4em}
@@ -56,7 +58,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 .gzp .t-em{font-size:13px;font-weight:600;fill:var(--ember-d)}
 /* photo pairs */
 .gzp figure.pair{margin:30px 0 34px}
-.gzp .pair-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
+.gzp .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gzp .pair-grid > div{position:relative;border-radius:12px;overflow:hidden;background:#0c131c;aspect-ratio:16/10}
 .gzp .pair-grid img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
 .gzp .pair-grid span{position:absolute;left:12px;top:12px;font:600 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:6px 9px;border-radius:999px;background:rgba(10,18,28,.55);border:1px solid rgba(255,255,255,.25)}
@@ -249,7 +251,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 <p>When the sun sits low and straight ahead, it can drop below a car's visor and into the driver's eyes. Texas crash records hold <strong>24,778 crashes from 2017 to 2025</strong> in which sun glare played a part. Gazand places each one under the sun of its own minute and asks two questions: how high was the sun, and how far was it from the driver's line of travel?</p>
 
 <figure class="fig" data-reveal>
-<div class="svgwrap"><svg viewBox="0 0 720 300" role="img" aria-labelledby="g3t g3d">
+<div class="svgwrap"><svg viewBox="0 0 720 262" role="img" aria-labelledby="g3t g3d">
   <title id="g3t">The glare window</title>
   <desc id="g3d">A side view of a driver looking down the road. A line from the driver's eye along the lower edge of the sun visor marks the top of the glare window, and the horizon marks the bottom. The sun moves down its arc toward the horizon and enters the window, where it shines under the visor into the driver's eyes. A plan view on the right shows the angle between the car's heading and the direction of the sun.</desc>
   <defs>
@@ -347,8 +349,8 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   </g>
   <rect x="20" y="20" width="320" height="250" rx="10" fill="none" stroke="#dde3e9"/>
   <text class="t-sm" x="34" y="262" style="fill:#e7edf3">cross slope</text>
-  <text class="t-lb" x="34" y="44">water film</text>
-  <text class="t-sm" x="34" y="60">deepest at the low edge</text>
+  <text class="t-lb" x="34" y="44" style="paint-order:stroke;stroke:#eef3f8;stroke-width:5px">water film</text>
+  <text class="t-sm" x="34" y="60" style="paint-order:stroke;stroke:#eef3f8;stroke-width:5px">deepest at the low edge</text>
   <defs><marker id="g5a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c9d1d9"/></marker></defs>
   <g transform="translate(380 20)">
     <line x1="40" y1="220" x2="320" y2="220" stroke="#c9d1d9"/><line x1="40" y1="220" x2="40" y2="10" stroke="#c9d1d9"/>
@@ -358,7 +360,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
     <rect class="rise d2" x="214" y="10" width="106" height="210" fill="#e8762b" fill-opacity=".1"/>
     <path class="draw" style="--len:330" d="M44 214 C110 200 170 150 214 112 S290 46 318 30" stroke="#2b7fae" stroke-width="2.6" fill="none"/>
     <path class="draw d1" style="--len:330" d="M44 36 C110 46 170 82 214 118 S290 178 318 196" stroke="#c4561a" stroke-width="2.6" fill="none"/>
-    <g class="rise d1"><text class="t-lb" x="56" y="206" style="fill:#2b7fae">water depth</text><text class="t-lb" x="56" y="30" style="fill:#c4561a">onset speed</text></g>
+    <g class="rise d1"><text class="t-lb" x="140" y="212" style="fill:#2b7fae">water depth</text><text class="t-lb" x="56" y="30" style="fill:#c4561a">onset speed</text></g>
     <g class="rise d3"><text class="t-em" x="267" y="236" text-anchor="middle">at risk</text></g>
   </g>
 </svg></div>
