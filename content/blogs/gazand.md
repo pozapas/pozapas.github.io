@@ -19,7 +19,16 @@ description: "Gazand is a crash reconstruction engine. It rebuilds every crash i
 ---
 
 {{< rawhtml >}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,700&display=swap">
 <style>
+.gz-lock{display:inline-flex;align-items:center;gap:.5em;text-decoration:none}
+.gz-lock img{width:1.45em;height:1.45em;border-radius:.32em;flex:none}
+.gz-wm{--wm-up:#111315;--wm-dn:#00a892;--wm-line:#111315;--wm-sun:#ffc857;position:relative;display:inline-block;padding-right:.34em;font-family:"Google Sans Flex",system-ui,sans-serif;font-weight:720;line-height:1;letter-spacing:.17em;white-space:nowrap}
+.gz-wm .up{display:block;color:var(--wm-up);clip-path:inset(-20% -10% 43.5% -10%)}
+.gz-wm .dn{position:absolute;left:0;top:0;color:var(--wm-dn);clip-path:inset(62% -10% -20% -10%)}
+.gz-wm::after{content:"";position:absolute;left:-.12em;right:0;top:59.2%;height:max(1px,.035em);background:var(--wm-line);opacity:.22}
+.gz-wm i{position:absolute;right:.03em;top:59.2%;width:.26em;height:.26em;margin-top:-.2em;border-radius:50%;background:var(--wm-sun);box-shadow:0 0 .45em #ffc857b3}
+.gzp .gz-brand{display:block;margin:0 0 18px;font-size:26px}
 .gzp{--ink:#1c2a38;--ink2:#4a5866;--mute:#7b8794;--line:#dde3e9;--ember:#e8762b;--ember-d:#b4531a;--sky:#1565a7;--rain:#2b7fae;--paper:#fbfaf7}
 .gzp *{box-sizing:border-box}
 .gzp p,.gzp .lede,.gzp figure figcaption{max-width:none!important}
@@ -180,6 +189,8 @@ description: "Gazand is a crash reconstruction engine. It rebuilds every crash i
 </style>
 
 <div class="gzp">
+
+<a class="gz-brand" href="https://gazand.app/" target="_blank" rel="noopener"><span class="gz-lock" role="img" aria-label="Gazand, open the app"><img src="/images/gazand/icon.svg" alt=""><span class="gz-wm" aria-hidden="true"><span class="up">GAZAND</span><span class="dn">GAZAND</span><i></i></span></span></a>
 
 <div class="hero">
   <div class="hero-grid">
