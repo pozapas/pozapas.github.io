@@ -2,18 +2,20 @@
 draft: false
 title: "Gazand: From Crash Records to Crash Scenes"
 date: 2026-11-30
+lastmod: 2026-12-01
 author: "Amir Rafe"
 tags:
   - Transportation Safety
   - Crash Reconstruction
   - Sun Glare
   - Hydroplaning
+  - Work Zones
   - 3D Visualization
   - Texas
 image: "/images/gazand/thumb.jpg"
 og_image: "/images/gazand/og.jpg"
 hide_lead: true
-description: "Gazand is a crash-scene engine. It rebuilds every crash in a dataset as a 3D replay on its real road, under the sun or rain of that minute. The first case studies are more than 120,000 Texas crashes involving sun glare and hydroplaning."
+description: "Gazand is a crash-scene engine. It rebuilds every crash in a dataset as a 3D replay on its real road, under the sun or rain of that minute. The first case studies are more than 150,000 Texas crashes involving sun glare, hydroplaning and work zones."
 ---
 
 {{< rawhtml >}}
@@ -28,12 +30,12 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 .gzp .eyebrow{display:block;font:600 12px/1 "Roboto",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-d);margin:3.2em 0 -1.4em}
 /* hero */
 .gzp .hero{position:relative;margin:4px 0 30px;border-radius:16px;overflow:hidden;background:#0c131c;box-shadow:0 30px 60px -30px rgba(8,16,28,.7)}
-.gzp .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.gzp .hero-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
 .gzp .hero figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden}
 .gzp .hero img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;transform:scale(1.04)}
 .gzp .hero figure:first-child img{object-position:40% 50%}
 .gzp .hero figure:last-child img{object-position:45% 50%}
-@media (prefers-reduced-motion:no-preference){.gzp .hero img{animation:gzp-drift 18s ease-in-out infinite alternate}.gzp .hero figure:last-child img{animation-delay:-9s}}
+@media (prefers-reduced-motion:no-preference){.gzp .hero img{animation:gzp-drift 18s ease-in-out infinite alternate}.gzp .hero figure:nth-child(2) img{animation-delay:-6s}.gzp .hero figure:last-child img{animation-delay:-12s}}
 @keyframes gzp-drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
 .gzp .hero figcaption{position:absolute;left:16px;bottom:14px;font:600 11px/1 "Roboto",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:7px 11px;border-radius:999px;background:rgba(10,18,28,.55);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .gzp .hero figcaption i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:0;font-style:normal}
@@ -156,6 +158,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <div class="hero-grid">
     <figure><img src="/images/gazand/glare-scene.webp" alt="A rebuilt intersection crash at sunset: two vehicles on a Texas road, with the low sun hazing the sky ahead" width="1600" height="746"><figcaption><i style="background:#ffb070"></i>Sun glare</figcaption></figure>
     <figure><img src="/images/gazand/hydro-scene.webp" alt="A rebuilt hydroplaning crash: an SUV losing grip on a wet divided highway in the rain, with spray behind it" width="1600" height="684"><figcaption><i style="background:#8cc8ef"></i>Hydroplaning</figcaption></figure>
+    <figure><img src="/images/gazand/wz-scene.webp" alt="A rebuilt work zone crash: a line of trucks and a pickup stopped at a lane closure, with barricades and a worker ahead" width="1600" height="742"><figcaption><i style="background:#f2a541"></i>Work zones</figcaption></figure>
   </div>
   <a class="hero-cta" href="https://gazand.vercel.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
 </div>
@@ -167,9 +170,9 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 <p class="name-note">The name is Persian: <em>gazand</em> (گزند) means harm.</p>
 
 <ul class="stats" data-count>
-  <li><strong data-to="122000" data-fmt="k">122k+</strong><span>Texas crashes rebuilt as scenes</span></li>
+  <li><strong data-to="150000" data-fmt="k">150k+</strong><span>Texas crashes rebuilt as scenes</span></li>
   <li><strong>2017&ndash;2025</strong><span>nine years of state crash records</span></li>
-  <li><strong data-to="2">2</strong><span>case studies: sun glare and hydroplaning</span></li>
+  <li><strong data-to="3">3</strong><span>case studies: sun glare, hydroplaning and work zones</span></li>
   <li><strong data-to="3">3</strong><span>views of every crash: scene, driver, diagram</span></li>
 </ul>
 
@@ -378,18 +381,78 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <figcaption><b>Figure 6.</b> One hydroplaning crash in two views: the vehicle losing grip on the wet highway, seen from above, and the wet road from the driver's seat, where reflected light adds to the difficulty.</figcaption>
 </figure>
 
+<span class="eyebrow">Case study 3</span>
+<h2>Work zones</h2>
+
+<p>A work zone narrows the road, shifts traffic out of its lane and puts people and equipment beside moving vehicles. Texas crash records hold <strong>31,995 crashes from 2017 to 2025</strong> in which the officer's codes and narrative agree that a work zone was related to the crash, and Gazand maps 31,294 of them.</p>
+
+<figure class="fig" data-reveal>
+<div class="svgwrap"><svg viewBox="0 0 720 250" role="img" aria-labelledby="g7t g7d">
+  <title id="g7t">The four areas of a typical lane closure</title>
+  <desc id="g7d">A plan view of a two-lane road with traffic moving left to right and the right lane closed. Warning signs stand in the advance warning area. A line of devices tapers across the right lane in the transition area. The work space sits behind the devices in the activity area, with a worker. In the termination area the devices taper back and the lane reopens. A crash is marked in the activity area. Brackets under the road show that the sign spacing and the taper are sized for the posted speed.</desc>
+  <g class="rise">
+    <rect x="20" y="56" width="250" height="8" rx="4" fill="#3b82c4"/>
+    <rect x="272" y="56" width="98" height="8" rx="4" fill="#e8762b"/>
+    <rect x="372" y="56" width="208" height="8" rx="4" fill="#8a4b2a"/>
+    <rect x="582" y="56" width="118" height="8" rx="4" fill="#2f9e6a"/>
+    <text class="t-lb" x="20" y="44">Advance warning</text>
+    <text class="t-lb" x="272" y="44">Transition</text>
+    <text class="t-lb" x="372" y="44">Activity area</text>
+    <text class="t-lb" x="582" y="44">Termination</text>
+  </g>
+  <rect x="20" y="92" width="680" height="76" fill="#5d6772"/>
+  <path d="M20 92 H700 M20 168 H700" stroke="#e7edf3" stroke-width="2"/>
+  <path d="M20 130 H700" stroke="#e7edf3" stroke-width="2" stroke-dasharray="14 12"/>
+  <path d="M40 111 h26 m-6 -5 l6 5 l-6 5" stroke="#c9d1d9" stroke-width="1.6" fill="none"/>
+  <path d="M40 149 h26 m-6 -5 l6 5 l-6 5" stroke="#c9d1d9" stroke-width="1.6" fill="none"/>
+  <rect class="rise d1" x="384" y="136" width="186" height="28" fill="#f2a541" fill-opacity=".22" stroke="#f2a541" stroke-dasharray="4 3"/>
+  <g class="rise d1" fill="#f2a541" stroke="#7a3d12" stroke-width=".8">
+    <path d="M70 186 l7 -7 l7 7 l-7 7z M150 186 l7 -7 l7 7 l-7 7z M230 186 l7 -7 l7 7 l-7 7z"/>
+  </g>
+  <g class="rise d2" fill="#e8762b">
+    <circle cx="272" cy="164" r="3.2"/><circle cx="292" cy="158" r="3.2"/><circle cx="312" cy="152" r="3.2"/><circle cx="332" cy="146" r="3.2"/><circle cx="352" cy="140" r="3.2"/><circle cx="370" cy="134" r="3.2"/>
+    <circle cx="400" cy="134" r="3.2"/><circle cx="430" cy="134" r="3.2"/><circle cx="460" cy="134" r="3.2"/><circle cx="490" cy="134" r="3.2"/><circle cx="520" cy="134" r="3.2"/><circle cx="550" cy="134" r="3.2"/><circle cx="580" cy="134" r="3.2"/>
+    <circle cx="608" cy="146" r="3.2"/><circle cx="636" cy="158" r="3.2"/>
+  </g>
+  <g class="rise d2"><rect x="372" y="141" width="18" height="12" rx="2" fill="#1d2630"/><path d="M386 147 h-10 m4 -3.5 l-4 3.5 l4 3.5" stroke="#ffd27a" stroke-width="1.5" fill="none"/></g>
+  <g class="rise d3"><circle cx="470" cy="150" r="5" fill="#d7f24a" stroke="#1d2630"/><text class="t-sm" x="482" y="154" style="fill:#fff">worker</text></g>
+  <g class="rise d3">
+    <circle cx="424" cy="111" r="11" fill="none" stroke="#c4561a" stroke-width="2.4"/>
+    <path d="M418 105 l12 12 M430 105 l-12 12" stroke="#c4561a" stroke-width="2.4"/>
+    <path d="M434 102 L452 82" stroke="#c4561a" stroke-width="1.2"/>
+    <text class="t-em" x="456" y="84">crash, in the area the report gives</text>
+  </g>
+  <g stroke="#9aa5b1" stroke-width="1.2" fill="none">
+    <path d="M20 206 v8 M270 206 v8 M20 210 H270"/><path d="M272 206 v8 M370 206 v8 M272 210 H370"/>
+  </g>
+  <text class="t-sm" x="20" y="236">sign spacing and taper length, sized for the posted speed</text>
+</svg></div>
+<p class="swipe" aria-hidden="true">Swipe to see the whole figure &#8594;</p>
+<figcaption><b>Figure 7.</b> The four areas of a typical lane closure, with the crash marked in its area. Sign spacing and taper length follow the Texas manual for the posted speed. The layout is the typical one for that kind of zone, not the zone as it stood.</figcaption>
+</figure>
+
+<p>No public file keeps where Texas work zones stood in past years, so Gazand does not claim to know. From the report it takes what the officer wrote down: the kind of zone, the side that was closed, the devices and people named, and the part of the zone where the crash happened. It then lays a typical zone of that kind on the real road, following the Texas Manual on Uniform Traffic Control Devices. In the zone diagram, what the report names is drawn solid and the typical rest is faded, and the notebook marks each part of the zone as from the report or typical.</p>
+
+<figure class="pair">
+  <div class="pair-grid">
+    <div><img src="/images/gazand/wz-scene.webp" alt="Scene view of a work zone crash: a pickup runs into a line of trucks stopped at a lane closure, with barricades and a worker ahead" loading="lazy" width="1600" height="742"><span>Scene</span></div>
+    <div><img src="/images/gazand/wz-driver.webp" alt="Driver's view of the same work zone: barricades and a worker in a high-visibility vest ahead, with the stopped vehicles beyond" loading="lazy" width="1600" height="405"><span>Driver's seat</span></div>
+  </div>
+  <figcaption><b>Figure 8.</b> One work zone crash in two views: a rear end in the line of traffic at a lane closure, seen from above, and the barricades and a worker ahead from the driver's seat.</figcaption>
+</figure>
+
 <span class="eyebrow">Beyond Texas</span>
 <h2>One engine, any crash data</h2>
 
-<p>Sun glare and hydroplaning in Texas are the first two case studies, not the limits of the engine. Gazand separates three things. The <strong>data</strong> comes in through an adapter, so the engine knows no particular state or file format. The <strong>engine</strong> builds roads, motion, collisions and checks, the same way for every crash. A <strong>lens</strong> is a research question placed on top: it adds the environment and the analysis that question needs.</p>
+<p>Sun glare, hydroplaning and work zones in Texas are the first three case studies, not the limits of the engine. Gazand separates three things. The <strong>data</strong> comes in through an adapter, so the engine knows no particular state or file format. The <strong>engine</strong> builds roads, motion, collisions and checks, the same way for every crash. A <strong>lens</strong> is a research question placed on top: it adds the environment and the analysis that question needs.</p>
 
 <figure class="fig" data-reveal style="background:#fff">
 <div class="stack">
   <section><h4>Data</h4><ul><li class="on">Texas crash records (CRIS)</li><li class="next">Other states' crash files</li><li class="next">Research and agency datasets</li><li>Any subset: a county, a corridor, a year, a severity, a manner of collision</li></ul></section>
   <section class="core"><h4>Gazand engine</h4><ul><li>Road and junction builder</li><li>Paths, motion and collision</li><li>Checks and confidence</li><li>Scene, driver and diagram views</li><li>Map of every crash</li></ul></section>
-  <section><h4>Lenses</h4><ul><li class="on">Sun glare</li><li class="on">Hydroplaning</li><li class="next">Work zones</li><li class="next">Pedestrians at night</li><li class="next">Wrong-way driving</li></ul></section>
+  <section><h4>Lenses</h4><ul><li class="on">Sun glare</li><li class="on">Hydroplaning</li><li class="on">Work zones</li><li class="next">Pedestrians at night</li><li class="next">Wrong-way driving</li></ul></section>
 </div>
-<figcaption><b>Figure 7.</b> Data, engine and lenses. The two case studies use the Texas adapter and two lenses. A new dataset needs a new adapter, and a new research question needs a new lens; the engine in the middle stays the same.</figcaption>
+<figcaption><b>Figure 9.</b> Data, engine and lenses. The three case studies use the Texas adapter and three lenses. A new dataset needs a new adapter, and a new research question needs a new lens; the engine in the middle stays the same.</figcaption>
 </figure>
 
 <p>Because every crash becomes a scene, any filter becomes a set of scenes. An agency could open all night-time pedestrian crashes on one arterial, all wet-weather crashes on one interchange, or all fatal crashes in one county, and step from the map into each one. The aim is a tool that moves between the pattern and the single crash in both directions.</p>

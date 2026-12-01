@@ -1,5 +1,5 @@
-<!-- Gazand reel: a four-shot loop from the live app (statewide map, a sun-glare scene, the driver's view,
-     a hydroplaning scene). Self-contained styles, markup and behaviour. Still under reduced motion. -->
+<!-- Gazand reel: a five-shot loop from the live app (statewide map, a sun-glare scene, the driver's view,
+     a hydroplaning scene, a work zone scene). Self-contained styles, markup and behaviour. Still under reduced motion. -->
 <style>
 .gzr{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;isolation:isolate;
   background:#0c131c;box-shadow:0 22px 52px -24px rgba(8,16,28,.85),0 0 0 1px rgba(255,190,120,.14);color:#fff;text-decoration:none}
@@ -68,7 +68,7 @@
   .gzr-steps li.is-on i{width:100%}}
 </style>
 <a class="gzr" data-gzr href="https://gazand.vercel.app/" target="_blank" rel="noopener"
-   aria-label="Open the Gazand case studies: Texas sun-glare and hydroplaning crashes rebuilt in 3D (opens in a new tab)">
+   aria-label="Open the Gazand case studies: Texas sun-glare, hydroplaning and work zone crashes rebuilt in 3D (opens in a new tab)">
   <div class="gzr-shot is-on" data-kind="map" data-label="Read the record" data-text="Texas crash records, read and placed on the map">
     <img src="{{ "/images/gazand/map.webp" | relURL }}" alt="" width="1600" height="1249" decoding="async">
     <div class="gzr-scan"></div>
@@ -87,9 +87,12 @@
     <div class="gzr-rain"></div>
     <div class="gzr-bloom" style="left:51%;top:14%"></div>
   </div>
+  <div class="gzr-shot" data-kind="zone" data-label="Work zones · the scene" data-text="A typical zone on the real road, with the crash in its area">
+    <img src="{{ "/images/gazand/wz-scene.webp" | relURL }}" alt="" width="1600" height="742" loading="lazy" decoding="async">
+  </div>
   <div class="gzr-top" aria-hidden="true">
     <span class="gzr-mark">Gaz<b>and</b></span>
-    <ol class="gzr-steps"><li class="is-on"><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+    <ol class="gzr-steps"><li class="is-on"><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
   </div>
   <div class="gzr-cap" aria-hidden="true">
     <p><small>Read the record</small><span>Texas crash records, read and placed on the map</span></p>
