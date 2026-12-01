@@ -15,7 +15,7 @@ tags:
 image: "/images/gazand/thumb.jpg"
 og_image: "/images/gazand/og.jpg"
 hide_lead: true
-description: "Gazand is a crash-scene engine. It rebuilds every crash in a dataset as a 3D replay on its real road, under the sun or rain of that minute. The first case studies are more than 150,000 Texas crashes involving sun glare, hydroplaning and work zones."
+description: "Gazand is a crash reconstruction engine. It rebuilds every crash in a dataset as a 3D scene on its own road, under the light and weather of that minute, with a diagram drawn to scale. Its first case study is Texas, 2017 to 2025."
 ---
 
 {{< rawhtml >}}
@@ -187,7 +187,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
     <figure><img src="/images/gazand/hydro-scene.webp" alt="A rebuilt hydroplaning crash: an SUV losing grip on a wet divided highway in the rain, with spray behind it" width="1600" height="684"><figcaption><i style="background:#8cc8ef"></i>Hydroplaning</figcaption></figure>
     <figure><img src="/images/gazand/wz-scene.webp" alt="A rebuilt work zone crash: a line of trucks and a pickup stopped at a lane closure, with barricades and a worker ahead" width="1600" height="742"><figcaption><i style="background:#f2a541"></i>Work zones</figcaption></figure>
   </div>
-  <a class="hero-cta" href="https://gazand.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
+  <a class="hero-cta" href="https://gazand.app/" target="_blank" rel="noopener">Open Gazand <span aria-hidden="true">&#8599;</span></a>
 </div>
 
 <p class="lede">A crash record is a row: a date, a time, a place, a handful of codes, and a few lines written by the officer at the scene. A state collects hundreds of thousands of them every year. Safety analysis usually reads them as counts on a map or bars in a chart. What the rows rarely give back is the crash itself: where each vehicle was, what the driver could see, and what the road and the sky were doing at that minute.</p>
@@ -196,41 +196,13 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 
 <p class="name-note">The name is Persian: <em>gazand</em> (گزند) means harm.</p>
 
-<div class="lenses" aria-label="The three case studies">
-  <a class="lens-card" href="https://gazand.app/" target="_blank" rel="noopener" style="--c:#ffb070">
-    <span class="lc-img"><img src="/images/gazand/glare-scene.webp" alt="" width="1600" height="746" loading="lazy"></span>
-    <span class="lc-body">
-    <span class="lc-t"><i></i>Sun glare</span>
-    <span class="lc-n">24,778 crashes</span>
-    <span class="lc-d">Each scene lit by the sun of its own minute.</span>
-    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
-    </span>
-  </a>
-  <a class="lens-card" href="https://gazand.app/#lens=hydro" target="_blank" rel="noopener" style="--c:#8cc8ef">
-    <span class="lc-img"><img src="/images/gazand/hydro-scene.webp" alt="" width="1600" height="684" loading="lazy"></span>
-    <span class="lc-body">
-    <span class="lc-t"><i></i>Hydroplaning</span>
-    <span class="lc-n">100,520 crashes</span>
-    <span class="lc-d">Set in the rain of the crash hour, with the water on the road.</span>
-    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
-    </span>
-  </a>
-  <a class="lens-card" href="https://gazand.app/#lens=wz" target="_blank" rel="noopener" style="--c:#f2a541">
-    <span class="lc-img"><img src="/images/gazand/wz-scene.webp" alt="" width="1600" height="742" loading="lazy"></span>
-    <span class="lc-body">
-    <span class="lc-t"><i></i>Work zones</span>
-    <span class="lc-n">31,995 crashes</span>
-    <span class="lc-d">Drawn inside a typical zone, with the crash in its area.</span>
-    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
-    </span>
-  </a>
-</div>
+
 
 <ul class="stats" data-count>
-  <li><strong data-to="150000" data-fmt="k">150k+</strong><span>Texas crashes rebuilt as scenes</span></li>
-  <li><strong>2017&ndash;2025</strong><span>nine years of state crash records</span></li>
-  <li><strong data-to="3">3</strong><span>case studies: sun glare, hydroplaning and work zones</span></li>
+  <li><strong>1</strong><span>engine for any crash dataset</span></li>
+  <li><strong data-to="6">6</strong><span>stages from a crash record to a scene</span></li>
   <li><strong data-to="3">3</strong><span>views of every crash: scene, driver, diagram</span></li>
+  <li><strong data-to="3">3</strong><span>use cases so far: sun glare, hydroplaning and work zones</span></li>
 </ul>
 
 <span class="eyebrow">The gap</span>
@@ -305,7 +277,42 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <div><b>Diagram</b><span>A clean plan view in the form a crash report would use, with paths, impact and rest.</span></div>
 </div>
 
-<span class="eyebrow">Case study 1</span>
+<span class="eyebrow">First case study</span>
+<h2>Texas, 2017 to 2025</h2>
+
+<p>The first application of Gazand reads the crash records of the Texas Department of Transportation (CRIS) for 2017 to 2025. Each use case is a subset of those records, chosen for one research question and rebuilt by the same engine with a lens of its own. Together they hold more than 150,000 crashes, and the map opens every one of them.</p>
+
+<div class="lenses" aria-label="The use cases of the Texas case study">
+  <a class="lens-card" href="https://gazand.app/" target="_blank" rel="noopener" style="--c:#ffb070">
+    <span class="lc-img"><img src="/images/gazand/glare-scene.webp" alt="" width="1600" height="746" loading="lazy"></span>
+    <span class="lc-body">
+    <span class="lc-t"><i></i>Sun glare</span>
+    <span class="lc-n">24,778 crashes</span>
+    <span class="lc-d">Each scene lit by the sun of its own minute.</span>
+    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
+    </span>
+  </a>
+  <a class="lens-card" href="https://gazand.app/#lens=hydro" target="_blank" rel="noopener" style="--c:#8cc8ef">
+    <span class="lc-img"><img src="/images/gazand/hydro-scene.webp" alt="" width="1600" height="684" loading="lazy"></span>
+    <span class="lc-body">
+    <span class="lc-t"><i></i>Hydroplaning</span>
+    <span class="lc-n">100,520 crashes</span>
+    <span class="lc-d">Set in the rain of the crash hour, with the water on the road.</span>
+    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
+    </span>
+  </a>
+  <a class="lens-card" href="https://gazand.app/#lens=wz" target="_blank" rel="noopener" style="--c:#f2a541">
+    <span class="lc-img"><img src="/images/gazand/wz-scene.webp" alt="" width="1600" height="742" loading="lazy"></span>
+    <span class="lc-body">
+    <span class="lc-t"><i></i>Work zones</span>
+    <span class="lc-n">31,995 crashes</span>
+    <span class="lc-d">Drawn inside a typical zone, with the crash in its area.</span>
+    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
+    </span>
+  </a>
+</div>
+
+<span class="eyebrow">Use case 1</span>
 <h2>Driving into a low sun</h2>
 <p class="lensgo"><a href="https://gazand.app/" target="_blank" rel="noopener">Open sun glare in the map <span aria-hidden="true">&#8594;</span></a></p>
 
@@ -377,7 +384,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <figcaption><b>Figure 4.</b> One sun-glare crash in two views. Left: the scene from above, a few seconds before the impact. Right: the same moment from the driver's seat, with the sun below the visor and the road ahead washed out by the glare.</figcaption>
 </figure>
 
-<span class="eyebrow">Case study 2</span>
+<span class="eyebrow">Use case 2</span>
 <h2>Hydroplaning in the rain</h2>
 <p class="lensgo"><a href="https://gazand.app/#lens=hydro" target="_blank" rel="noopener">Open hydroplaning in the map <span aria-hidden="true">&#8594;</span></a></p>
 
@@ -440,7 +447,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <figcaption><b>Figure 6.</b> One hydroplaning crash in two views: the vehicle losing grip on the wet highway, seen from above, and the wet road from the driver's seat, where reflected light adds to the difficulty.</figcaption>
 </figure>
 
-<span class="eyebrow">Case study 3</span>
+<span class="eyebrow">Use case 3</span>
 <h2>Work zones</h2>
 <p class="lensgo"><a href="https://gazand.app/#lens=wz" target="_blank" rel="noopener">Open work zones in the map <span aria-hidden="true">&#8594;</span></a></p>
 
@@ -504,7 +511,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 <span class="eyebrow">Beyond Texas</span>
 <h2>One engine, any crash data</h2>
 
-<p>Sun glare, hydroplaning and work zones in Texas are the first three case studies, not the limits of the engine. Gazand separates three things. The <strong>data</strong> comes in through an adapter, so the engine knows no particular state or file format. The <strong>engine</strong> builds roads, motion, collisions and checks, the same way for every crash. A <strong>lens</strong> is a research question placed on top: it adds the environment and the analysis that question needs.</p>
+<p>Sun glare, hydroplaning and work zones in Texas are the first three use cases, not the limits of the engine. Gazand separates three things. The <strong>data</strong> comes in through an adapter, so the engine knows no particular state or file format. The <strong>engine</strong> builds roads, motion, collisions and checks, the same way for every crash. A <strong>lens</strong> is a research question placed on top: it adds the environment and the analysis that question needs.</p>
 
 <figure class="fig" data-reveal style="background:#fff">
 <div class="stack">
@@ -512,7 +519,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <section class="core"><h4>Gazand engine</h4><ul><li>Road and junction builder</li><li>Paths, motion and collision</li><li>Checks and confidence</li><li>Scene, driver and diagram views</li><li>Map of every crash</li></ul></section>
   <section><h4>Lenses</h4><ul><li class="on">Sun glare</li><li class="on">Hydroplaning</li><li class="on">Work zones</li><li class="next">Pedestrians at night</li><li class="next">Wrong-way driving</li></ul></section>
 </div>
-<figcaption><b>Figure 9.</b> Data, engine and lenses. The three case studies use the Texas adapter and three lenses. A new dataset needs a new adapter, and a new research question needs a new lens; the engine in the middle stays the same.</figcaption>
+<figcaption><b>Figure 9.</b> Data, engine and lenses. The Texas case study uses the Texas adapter and three lenses. A new dataset needs a new adapter, and a new research question needs a new lens; the engine in the middle stays the same.</figcaption>
 </figure>
 
 <p>Because every crash becomes a scene, any filter becomes a set of scenes. An agency could open all night-time pedestrian crashes on one arterial, all wet-weather crashes on one interchange, or all fatal crashes in one county, and step from the map into each one. The aim is a tool that moves between the pattern and the single crash in both directions.</p>
@@ -571,12 +578,12 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 
 <div class="cta">
   <h3>See the crashes for yourself</h3>
-  <p>Open the Texas case studies, pick a county, and step into any of more than 150,000 rebuilt crashes, under the sun, in the rain or in a work zone.</p>
-  <a href="https://gazand.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
+  <p>Open the Texas case study, pick a use case and a county, and step into any of more than 150,000 rebuilt crashes, under the sun, in the rain or in a work zone.</p>
+  <a href="https://gazand.app/" target="_blank" rel="noopener">Open Gazand <span aria-hidden="true">&#8599;</span></a>
 </div>
 
 <p class="credits"><b>Data and credits.</b> Crash records: Texas Department of Transportation, Crash Records Information System (CRIS), used for non-commercial research. Work zone layouts: Texas Manual on Uniform Traffic Control Devices, Part 6 (Texas Department of Transportation). Rain: Iowa Environmental Mesonet ASOS archive, Iowa State University (airport stations of the National Weather Service and the Federal Aviation Administration). Roadway data: Texas Department of Transportation, Roadway Inventory (TxDOT Open Data Portal). Map, lane and crossing data &copy; OpenStreetMap contributors, available under the Open Database License (ODbL, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a>); tiles by OpenFreeMap and OpenMapTiles. Terrain: Terrain Tiles (Mapzen, AWS Open Data, <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">registry.opendata.aws/terrain-tiles</a>); 3DEP, SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. Vehicle models: Kenney Car Kit (CC0); motorcycle from Kenney Starter Kit Racing, &copy; 2023 Kenney, MIT licence (<a href="https://gazand.app/cars/LICENSE-motorcycle.txt" target="_blank" rel="noopener">licence text</a>). Street imagery: Google Street View.</p>
-<p class="credits" style="margin-top:0;padding-top:0;border:0">The public case studies show no state crash numbers and no officer report text. Crash IDs and narratives are confidential and open only with a key.</p>
+<p class="credits" style="margin-top:0;padding-top:0;border:0">The public case study shows no state crash numbers and no officer report text. Crash IDs and narratives are confidential and open only with a key.</p>
 
 </div>
 
