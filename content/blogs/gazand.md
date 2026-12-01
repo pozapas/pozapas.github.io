@@ -160,7 +160,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
     <figure><img src="/images/gazand/hydro-scene.webp" alt="A rebuilt hydroplaning crash: an SUV losing grip on a wet divided highway in the rain, with spray behind it" width="1600" height="684"><figcaption><i style="background:#8cc8ef"></i>Hydroplaning</figcaption></figure>
     <figure><img src="/images/gazand/wz-scene.webp" alt="A rebuilt work zone crash: a line of trucks and a pickup stopped at a lane closure, with barricades and a worker ahead" width="1600" height="742"><figcaption><i style="background:#f2a541"></i>Work zones</figcaption></figure>
   </div>
-  <a class="hero-cta" href="https://gazand.vercel.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
+  <a class="hero-cta" href="https://gazand.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
 </div>
 
 <p class="lede">A crash record is a row: a date, a time, a place, a handful of codes, and a few lines written by the officer at the scene. A state collects hundreds of thousands of them every year. Safety analysis usually reads them as counts on a map or bars in a chart. What the rows rarely give back is the crash itself: where each vehicle was, what the driver could see, and what the road and the sky were doing at that minute.</p>
@@ -476,7 +476,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 <div class="cta">
   <h3>See the crashes for yourself</h3>
   <p>Open the Texas case studies, pick a county, and step into any of more than 120,000 rebuilt crashes, under the sun or in the rain.</p>
-  <a href="https://gazand.vercel.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
+  <a href="https://gazand.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
 </div>
 
 <p class="credits"><b>Data.</b> Crash records: Texas Department of Transportation, Crash Records Information System (CRIS), used for non-commercial research. Roads: TxDOT Roadway Inventory and OpenStreetMap contributors. Terrain: USGS 3DEP and other sources via the AWS Terrain Tiles open dataset. Rain: Automated Surface Observing System records from the Iowa Environmental Mesonet. Base map: OpenFreeMap and OpenMapTiles. The public case studies show no state crash numbers and no officer report text.</p>
