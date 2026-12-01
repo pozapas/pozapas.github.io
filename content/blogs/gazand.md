@@ -475,7 +475,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 
 <div class="cta">
   <h3>See the crashes for yourself</h3>
-  <p>Open the Texas case studies, pick a county, and step into any of more than 120,000 rebuilt crashes, under the sun or in the rain.</p>
+  <p>Open the Texas case studies, pick a county, and step into any of more than 150,000 rebuilt crashes, under the sun, in the rain or in a work zone.</p>
   <a href="https://gazand.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
 </div>
 
