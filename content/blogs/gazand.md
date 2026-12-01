@@ -150,6 +150,33 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   .gzp .svgwrap svg{min-width:620px}
   .gzp .swipe{display:block;margin:6px 0 0;font:600 11px/1 "Roboto",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 }
+/* synced with gazand.app/story */
+.gzp .lensgo{margin:-.2em 0 1.2em}
+.gzp .lensgo a{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);font:600 13.5px/1 "Roboto",system-ui,sans-serif;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .2s ease,background-color .2s ease,transform .25s ease}
+.gzp .lensgo a:hover{border-color:var(--ember);background:#fdf3ea;transform:translateY(-1px)}
+.gzp .lensgo a span{color:var(--ember-d)}
+.gzp .lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0 10px}
+.gzp .lens-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;color:#fff!important;text-decoration:none!important;background:#121b25;box-shadow:0 24px 40px -28px rgba(8,16,28,.8);transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease}
+.gzp .lens-card .lc-img{display:block;aspect-ratio:16/9;overflow:hidden;background:#0b1118}
+.gzp .lens-card img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.gzp .lens-card .lc-body{display:flex;flex-direction:column;padding:16px 18px 18px;border-top:2px solid var(--c)}
+.gzp .lens-card:hover{transform:translateY(-4px)}
+.gzp .lens-card:hover img{transform:scale(1.06)}
+.gzp .lc-t{display:flex;align-items:center;gap:8px;font:600 11.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.gzp .lc-t i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.gzp .lc-n{margin-top:10px;font:700 26px/1.05 "Raleway",system-ui,sans-serif;color:#fff}
+.gzp .lc-d{margin-top:6px;font-size:14.5px;line-height:1.45;color:#d3dbe3}
+.gzp .lc-go{margin-top:14px;font:600 13.5px/1 "Roboto",system-ui,sans-serif;color:var(--c)}
+.gzp .acc{display:flex;flex-direction:column;gap:10px;margin:18px 0 6px}
+.gzp .acc details{border:1px solid var(--line);border-radius:12px;background:#fff}
+.gzp .acc details[open]{box-shadow:0 10px 24px -18px rgba(13,18,26,.4)}
+.gzp .acc summary{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;list-style:none;font:600 15.5px/1.3 "Roboto",system-ui,sans-serif;color:var(--ink)}
+.gzp .acc summary::-webkit-details-marker{display:none}
+.gzp .acc summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px);transition:transform .3s ease}
+.gzp .acc details[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.gzp .acc-k{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.gzp .acc-b{padding:0 18px 6px 40px;font-size:16px;line-height:1.65;color:var(--ink2)}
+@media (max-width:760px){.gzp .lenses{grid-template-columns:1fr}.gzp .acc-b{padding-left:18px}}
 </style>
 
 <div class="gzp">
@@ -168,6 +195,36 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 <p><strong>Gazand is an engine built to give that back.</strong> It reads a crash dataset and rebuilds each crash as a scene: the road as it is built, the vehicles and their paths, the sun or the rain at that minute, and the analysis that goes with it. You can watch a crash from above, sit in the driver's seat, or read it as a diagram. Then you can step back to the map and see the same crash among thousands of others.</p>
 
 <p class="name-note">The name is Persian: <em>gazand</em> (گزند) means harm.</p>
+
+<div class="lenses" aria-label="The three case studies">
+  <a class="lens-card" href="https://gazand.app/" target="_blank" rel="noopener" style="--c:#ffb070">
+    <span class="lc-img"><img src="/images/gazand/glare-scene.webp" alt="" width="1600" height="746" loading="lazy"></span>
+    <span class="lc-body">
+    <span class="lc-t"><i></i>Sun glare</span>
+    <span class="lc-n">24,778 crashes</span>
+    <span class="lc-d">Each scene lit by the sun of its own minute.</span>
+    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
+    </span>
+  </a>
+  <a class="lens-card" href="https://gazand.app/#lens=hydro" target="_blank" rel="noopener" style="--c:#8cc8ef">
+    <span class="lc-img"><img src="/images/gazand/hydro-scene.webp" alt="" width="1600" height="684" loading="lazy"></span>
+    <span class="lc-body">
+    <span class="lc-t"><i></i>Hydroplaning</span>
+    <span class="lc-n">100,520 crashes</span>
+    <span class="lc-d">Set in the rain of the crash hour, with the water on the road.</span>
+    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
+    </span>
+  </a>
+  <a class="lens-card" href="https://gazand.app/#lens=wz" target="_blank" rel="noopener" style="--c:#f2a541">
+    <span class="lc-img"><img src="/images/gazand/wz-scene.webp" alt="" width="1600" height="742" loading="lazy"></span>
+    <span class="lc-body">
+    <span class="lc-t"><i></i>Work zones</span>
+    <span class="lc-n">31,995 crashes</span>
+    <span class="lc-d">Drawn inside a typical zone, with the crash in its area.</span>
+    <span class="lc-go">Open the lens <span aria-hidden="true">&#8594;</span></span>
+    </span>
+  </a>
+</div>
 
 <ul class="stats" data-count>
   <li><strong data-to="150000" data-fmt="k">150k+</strong><span>Texas crashes rebuilt as scenes</span></li>
@@ -250,6 +307,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 
 <span class="eyebrow">Case study 1</span>
 <h2>Driving into a low sun</h2>
+<p class="lensgo"><a href="https://gazand.app/" target="_blank" rel="noopener">Open sun glare in the map <span aria-hidden="true">&#8594;</span></a></p>
 
 <p>When the sun sits low and straight ahead, it can drop below a car's visor and into the driver's eyes. Texas crash records hold <strong>24,778 crashes from 2017 to 2025</strong> in which sun glare played a part. Gazand places each one under the sun of its own minute and asks two questions: how high was the sun, and how far was it from the driver's line of travel?</p>
 
@@ -321,6 +379,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 
 <span class="eyebrow">Case study 2</span>
 <h2>Hydroplaning in the rain</h2>
+<p class="lensgo"><a href="https://gazand.app/#lens=hydro" target="_blank" rel="noopener">Open hydroplaning in the map <span aria-hidden="true">&#8594;</span></a></p>
 
 <p>A tire hydroplanes when water on the road builds up faster than the tread can push it aside, and the tire rides on the water instead of the pavement. Whether that happens depends on how hard it was raining, how water drains off that road, the state of the tires and the speed. Texas crash records hold <strong>100,520 hydroplaning crashes from 2017 to 2025</strong>, and Gazand maps 99,103 of them.</p>
 
@@ -383,6 +442,7 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
 
 <span class="eyebrow">Case study 3</span>
 <h2>Work zones</h2>
+<p class="lensgo"><a href="https://gazand.app/#lens=wz" target="_blank" rel="noopener">Open work zones in the map <span aria-hidden="true">&#8594;</span></a></p>
 
 <p>A work zone narrows the road, shifts traffic out of its lane and puts people and equipment beside moving vehicles. Texas crash records hold <strong>31,995 crashes from 2017 to 2025</strong> in which the officer's codes and narrative agree that a work zone was related to the crash, and Gazand maps 31,294 of them.</p>
 
@@ -468,6 +528,42 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <li><b>A confidence label on every scene.</b> Scenes that disagree with their own record, or with physics, are flagged rather than smoothed over.</li>
 </ul>
 
+<span class="eyebrow">Method notes</span>
+<h2>How each lens is built</h2>
+
+<p>The details behind the scenes, for readers who want them. Every notebook in the map marks its own inputs the same way.</p>
+
+<div class="acc">
+<details>
+<summary><span class="acc-k" style="--c:#ffb070"></span>How a sun-glare scene is made</summary>
+<div class="acc-b">
+<p>Gazand · Sun Glare covers 24,778 sun-glare crashes on Texas roads from 2017 to 2025; 23,157 have usable coordinates and appear on the map. Each unit's direction, manoeuvre and lane come from the coded crash record and the officer's report, turned into a fixed scene script. Road and building shapes come from OpenStreetMap at the crash location. The sun's height and bearing are computed for the crash date, time and place, in Central or Mountain time.</p>
+<p>Speeds start at the posted limit; perception&ndash;reaction time (1.5 s), glare delay (1.0 s) and braking (3.4 m/s&sup2;, AASHTO) are illustrative values you can change. Positions before impact are modelled, not measured. Each notebook shows how clearly the report describes the movements.</p>
+</div>
+</details>
+<details>
+<summary><span class="acc-k" style="--c:#8cc8ef"></span>How the water is estimated</summary>
+<div class="acc-b">
+<p>Gazand · Hydroplaning covers 100,520 Texas crashes from 2017 to 2025 in which a vehicle hydroplaned, included where the officer's codes and narrative agree. The rain rate is the hourly total at the nearest airport gauge within 40 km (Automated Surface Observing System), in the report window that holds the crash minute. Where no gauge recorded that hour, or a gauge read dry while the officer coded rain, a typical rate for the coded weather is used and the notebook says so.</p>
+<p>The water film depth on the road follows Gallaway et al. (1979), from the rain rate, the width the water crosses (lanes and lane width from the TxDOT Roadway Inventory), the grade along the road (from terrain) and a typical texture depth for the surface type. Cross-slope is not in the road inventory: 2% is used, with 1.5&ndash;3% giving the range shown. The onset speed is the PAVDRN model (NCHRP 1-29) for a worn design tyre; a tyre with good tread needs a faster speed. These values give context for the crash; CRIS records no vehicle speeds, and the notebook marks every input as measured or default.</p>
+</div>
+</details>
+<details>
+<summary><span class="acc-k" style="--c:#f2a541"></span>How the work zone is drawn</summary>
+<div class="acc-b">
+<p>Gazand · Work Zones covers 31,995 Texas crashes from 2017 to 2025 in a road work zone, included where the officer's codes and narrative agree that a work zone was related to the crash; 31,294 have usable coordinates and appear on the map.</p>
+<p>No public record keeps where past work zones stood, so each zone is a typical layout from the Texas Manual on Uniform Traffic Control Devices (Part 6), sized for the posted limit: advance warning signs, the taper, a buffer, the work area and the end of the zone. The report gives the kind of zone, the side closed, the devices and the people it names, and where in the zone the crash happened; the layout is placed on the mapped road so that the crash falls in that part of the zone. Everything else stands at typical positions, and the notebook marks each element as taken from the report, from a crash code, or typical. The devices did not necessarily stand where they are drawn.</p>
+</div>
+</details>
+<details>
+<summary><span class="acc-k" style="--c:#9aa5b1"></span>Where the road comes from</summary>
+<div class="acc-b">
+<p>Lanes, lane widths, medians, shoulders, curbs and traffic volumes come from the TxDOT Roadway Inventory. Turn lanes and their arrows, crosswalks, signals and stop signs come from OpenStreetMap, and the traffic control from the crash record. Where none of them says, the road is drawn with 12 ft lanes by road class and shown grey and dashed in the collision diagram.</p>
+<p>Over the 23,157 mapped sun-glare crashes, a TxDOT inventory segment lies within 30 m of 99.5% of them; where the crash record codes a signal, TxDOT's own intersection records show one in 99.2% of cases; and TxDOT and OpenStreetMap lane counts are within one lane of each other for 81.8% (OpenStreetMap also counts turn lanes).</p>
+</div>
+</details>
+</div>
+
 <span class="eyebrow">Next</span>
 <h2>Where it goes</h2>
 
@@ -479,7 +575,8 @@ description: "Gazand is a crash-scene engine. It rebuilds every crash in a datas
   <a href="https://gazand.app/" target="_blank" rel="noopener">Step into the case studies <span aria-hidden="true">&#8599;</span></a>
 </div>
 
-<p class="credits"><b>Data.</b> Crash records: Texas Department of Transportation, Crash Records Information System (CRIS), used for non-commercial research. Roads: TxDOT Roadway Inventory and OpenStreetMap contributors. Terrain: USGS 3DEP and other sources via the AWS Terrain Tiles open dataset. Rain: Automated Surface Observing System records from the Iowa Environmental Mesonet. Base map: OpenFreeMap and OpenMapTiles. The public case studies show no state crash numbers and no officer report text.</p>
+<p class="credits"><b>Data and credits.</b> Crash records: Texas Department of Transportation, Crash Records Information System (CRIS), used for non-commercial research. Work zone layouts: Texas Manual on Uniform Traffic Control Devices, Part 6 (Texas Department of Transportation). Rain: Iowa Environmental Mesonet ASOS archive, Iowa State University (airport stations of the National Weather Service and the Federal Aviation Administration). Roadway data: Texas Department of Transportation, Roadway Inventory (TxDOT Open Data Portal). Map, lane and crossing data &copy; OpenStreetMap contributors, available under the Open Database License (ODbL, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a>); tiles by OpenFreeMap and OpenMapTiles. Terrain: Terrain Tiles (Mapzen, AWS Open Data, <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">registry.opendata.aws/terrain-tiles</a>); 3DEP, SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. Vehicle models: Kenney Car Kit (CC0); motorcycle from Kenney Starter Kit Racing, &copy; 2023 Kenney, MIT licence (<a href="https://gazand.app/cars/LICENSE-motorcycle.txt" target="_blank" rel="noopener">licence text</a>). Street imagery: Google Street View.</p>
+<p class="credits" style="margin-top:0;padding-top:0;border:0">The public case studies show no state crash numbers and no officer report text. Crash IDs and narratives are confidential and open only with a key.</p>
 
 </div>
 
