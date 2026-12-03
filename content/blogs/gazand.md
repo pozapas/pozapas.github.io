@@ -2,7 +2,7 @@
 draft: false
 title: "Gazand: From Crash Records to Crash Scenes"
 date: 2026-11-30
-lastmod: 2026-12-01
+lastmod: 2026-12-03
 author: "Amir Rafe"
 tags:
   - Transportation Safety
@@ -549,35 +549,33 @@ description: "Gazand is a crash reconstruction engine. It rebuilds every crash i
 <span class="eyebrow">Method notes</span>
 <h2>How each lens is built</h2>
 
-<p>The details behind the scenes, for readers who want them. Every notebook in the map marks its own inputs the same way.</p>
+<p>An outline of how each scene is put together. Every notebook in the map marks its own inputs the same way.</p>
 
 <div class="acc">
 <details>
 <summary><span class="acc-k" style="--c:#ffb070"></span>How a sun-glare scene is made</summary>
 <div class="acc-b">
-<p>Gazand · Sun Glare covers 24,778 sun-glare crashes on Texas roads from 2017 to 2025; 23,157 have usable coordinates and appear on the map. Each unit's direction, manoeuvre and lane come from the coded crash record and the officer's report, turned into a fixed scene script. Road and building shapes come from OpenStreetMap at the crash location. The sun's height and bearing are computed for the crash date, time and place, in Central or Mountain time.</p>
-<p>Speeds start at the posted limit; perception&ndash;reaction time (1.5 s), glare delay (1.0 s) and braking (3.4 m/s&sup2;, AASHTO) are illustrative values you can change. Positions before impact are modelled, not measured. Each notebook shows how clearly the report describes the movements.</p>
+<p>Each crash is turned into a short scene script from its coded record and the officer's report: which way each vehicle was heading, what it was doing and which lane it was in. The road and the buildings around it come from public map data at the crash location. The sun's height and direction are computed for the exact date, time and place of the crash.</p>
+<p>Speeds, reaction times and braking follow standard highway-design practice and can be changed in the notebook. Positions before the impact are modelled, not measured, and each notebook shows how clearly the report describes the movements.</p>
 </div>
 </details>
 <details>
 <summary><span class="acc-k" style="--c:#8cc8ef"></span>How the water is estimated</summary>
 <div class="acc-b">
-<p>Gazand · Hydroplaning covers 100,520 Texas crashes from 2017 to 2025 in which a vehicle hydroplaned, included where the officer's codes and narrative agree. The rain rate is the hourly total at the nearest airport gauge within 40 km (Automated Surface Observing System), in the report window that holds the crash minute. Where no gauge recorded that hour, or a gauge read dry while the officer coded rain, a typical rate for the coded weather is used and the notebook says so.</p>
-<p>The water film depth on the road follows Gallaway et al. (1979), from the rain rate, the width the water crosses (lanes and lane width from the TxDOT Roadway Inventory), the grade along the road (from terrain) and a typical texture depth for the surface type. Cross-slope is not in the road inventory: 2% is used, with 1.5&ndash;3% giving the range shown. The onset speed is the PAVDRN model (NCHRP 1-29) for a worn design tyre; a tyre with good tread needs a faster speed. These values give context for the crash; CRIS records no vehicle speeds, and the notebook marks every input as measured or default.</p>
+<p>The rain at the crash hour comes from the nearest airport weather station. Where no station recorded that hour, a typical rate for the weather the officer coded is used, and the notebook says so.</p>
+<p>The depth of water on the road is estimated with established pavement-drainage models, from the rain, the width and grade of the road and its surface texture. The same family of models gives the speed at which a worn tyre can begin to hydroplane. These values give context for the crash, not a finding about it; crash records hold no vehicle speeds, and the notebook marks every input as measured or default.</p>
 </div>
 </details>
 <details>
 <summary><span class="acc-k" style="--c:#f2a541"></span>How the work zone is drawn</summary>
 <div class="acc-b">
-<p>Gazand · Work Zones covers 31,995 Texas crashes from 2017 to 2025 in a road work zone, included where the officer's codes and narrative agree that a work zone was related to the crash; 31,294 have usable coordinates and appear on the map.</p>
-<p>No public record keeps where past work zones stood, so each zone is a typical layout from the Texas Manual on Uniform Traffic Control Devices (Part 6), sized for the posted limit: advance warning signs, the taper, a buffer, the work area and the end of the zone. The report gives the kind of zone, the side closed, the devices and the people it names, and where in the zone the crash happened; the layout is placed on the mapped road so that the crash falls in that part of the zone. Everything else stands at typical positions, and the notebook marks each element as taken from the report, from a crash code, or typical. The devices did not necessarily stand where they are drawn.</p>
+<p>No public record keeps where past work zones stood, so each zone is a typical layout from the Texas Manual on Uniform Traffic Control Devices, sized for the posted limit. What the report names, such as the kind of zone, the side closed, the devices, the people and the part of the zone where the crash happened, sets how that layout is placed on the real road. Everything else stands at typical positions, and the notebook marks each element as from the report or typical.</p>
 </div>
 </details>
 <details>
 <summary><span class="acc-k" style="--c:#9aa5b1"></span>Where the road comes from</summary>
 <div class="acc-b">
-<p>Lanes, lane widths, medians, shoulders, curbs and traffic volumes come from the TxDOT Roadway Inventory. Turn lanes and their arrows, crosswalks, signals and stop signs come from OpenStreetMap, and the traffic control from the crash record. Where none of them says, the road is drawn with 12 ft lanes by road class and shown grey and dashed in the collision diagram.</p>
-<p>Over the 23,157 mapped sun-glare crashes, a TxDOT inventory segment lies within 30 m of 99.5% of them; where the crash record codes a signal, TxDOT's own intersection records show one in 99.2% of cases; and TxDOT and OpenStreetMap lane counts are within one lane of each other for 81.8% (OpenStreetMap also counts turn lanes).</p>
+<p>Lanes, medians, shoulders and traffic volumes come from the TxDOT Roadway Inventory. Turn lanes, crosswalks, signals and stop signs come from OpenStreetMap, and the traffic control from the crash record. Where none of them says, the road is drawn with typical values for its class and shown grey and dashed in the collision diagram.</p>
 </div>
 </details>
 </div>
