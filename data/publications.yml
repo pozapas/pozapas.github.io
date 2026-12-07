@@ -1,5 +1,13 @@
 # Journal articles — newest first
 
+- title: "Reporting Discordance and Narrative-Derived Behavioral Cues in Electric Scooter Injury Surveillance Under a Safe Systems Lens"
+  authors: "Amir Rafe and Subasish Das"
+  venue: "Safety Science, 208, 107603"
+  year: 2027
+  doi: "https://doi.org/10.1016/j.ssci.2026.107603"
+  thumbnail: "/images/publications/escooter-reporting-discordance.webp"
+  citation: "Rafe, A., and Das, S. (2027). Reporting Discordance and Narrative-Derived Behavioral Cues in Electric Scooter Injury Surveillance Under a Safe Systems Lens. Safety Science, 208, 107603. https://doi.org/10.1016/j.ssci.2026.107603"
+
 - title: "Advancing Intelligent Sequence Modeling: Evolution, Trade-offs, and Applications of State-Space Architectures from S4 to Mamba—A Survey"
   authors: "Shriyank Somvanshi, Md Monzurul Islam, Mahmuda Sultana Mimi, Sazzad Bin Bashar Polock, Gaurab Chhetri, Anandi Dutta, Amir Rafe, and Subasish Das"
   venue: "Neurocomputing, 713, 135736"

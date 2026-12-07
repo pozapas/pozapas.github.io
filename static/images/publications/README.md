@@ -44,3 +44,7 @@ The Safety Science review added on November 24, 2026 uses:
 The Neurocomputing survey on state-space architectures (S4 to Mamba), added on November 26, 2026, uses:
 
 - `state-space-s4-mamba-survey.webp`
+
+The December 2026 *Safety Science* article on e-scooter reporting discordance uses:
+
+- `escooter-reporting-discordance.webp`
