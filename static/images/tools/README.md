@@ -29,6 +29,7 @@ The tool records and image paths are in `data/tools.yml`.
 - `trcrp-a56.webp`
 - `tcrp-b58.webp`
 - `last-leg-impairment.webp`
+- `ate-atlas.webp`
 - `crashsketch-av.webp`
 - `evacuaidi.webp`
 - `txdot-intersection-atlas.webp`
