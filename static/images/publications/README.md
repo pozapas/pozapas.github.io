@@ -48,3 +48,7 @@ The Neurocomputing survey on state-space architectures (S4 to Mamba), added on N
 The December 2026 *Safety Science* article on e-scooter reporting discordance uses:
 
 - `escooter-reporting-discordance.webp`
+
+The December 2026 *Case Studies on Transport Policy* article on distracted-driving perception gaps uses:
+
+- `distracted-driving-perception-gaps.webp`
