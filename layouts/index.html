@@ -91,9 +91,10 @@
     <section class="member-section" id="tools" aria-labelledby="tools-heading">
       <h2 class="member-section-heading" id="tools-heading">Tools</h2>
 
-      <div class="project-grid" role="list">
+      {{/* 12 cards first: full rows at 4, 3, 2 and 1 columns */}}
+      <div class="project-grid project-grid--tools" role="list">
         {{ range $index, $tool := hugo.Data.tools.featured }}
-        <article class="project-card" role="listitem" data-tool{{ if ge $index 8 }} hidden{{ end }}>
+        <article class="project-card" role="listitem" data-tool{{ if ge $index 12 }} hidden{{ end }}>
           <a class="project-image-link" href="{{ $tool.url }}"{{ if hasPrefix $tool.url "http" }} target="_blank" rel="noreferrer"{{ end }}>
             <img src="{{ $tool.image | relURL }}" alt="{{ $tool.alt }}" loading="lazy" width="1280" height="768">
           </a>
@@ -112,7 +113,7 @@
         </div>
         <div class="software-list">
           {{ range $index, $tool := hugo.Data.tools.open_source }}
-          <article data-tool hidden>
+          <article data-software>
             <div>
               <h4><a href="{{ $tool.url }}" target="_blank" rel="noreferrer">{{ $tool.title }}</a></h4>
               <p>{{ $tool.description }}</p>
@@ -123,8 +124,8 @@
         </div>
       </div>
       <div class="see-more-controls" data-tool-controls>
-        <button type="button" class="see-more-artifacts" data-load-more-tools>Load 8 more tools</button>
-        <button type="button" class="see-more-all" data-load-all-tools>Load all {{ $toolTotal }} tools</button>
+        {{ if gt (len hugo.Data.tools.featured) 12 }}<button type="button" class="see-more-artifacts" data-load-all-tools>Show all {{ len hugo.Data.tools.featured }} tools</button>{{ end }}
+        <button type="button" class="see-more-all" data-show-software>Show other software ({{ len hugo.Data.tools.open_source }})</button>
       </div>
     </section>
 

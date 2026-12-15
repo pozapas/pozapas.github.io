@@ -82,20 +82,29 @@
   const softwareSection = document.querySelector("[data-software-section]");
   const updateSoftwareSection = () => {
     if (!softwareSection) return;
-    const visibleSoftware = Array.from(softwareSection.querySelectorAll("[data-tool]")).some(
+    const visibleSoftware = Array.from(softwareSection.querySelectorAll("[data-software]")).some(
       (item) => !item.hidden
     );
     softwareSection.hidden = !visibleSoftware;
   };
 
-  setupArtifactLoader({
-    itemSelector: "[data-tool]",
-    controlsSelector: "[data-tool-controls]",
-    moreSelector: "[data-load-more-tools]",
-    allSelector: "[data-load-all-tools]",
-    batchSize: 8,
-    noun: "tools",
-    afterReveal: updateSoftwareSection,
+  // Tools: the first 12 cards show; one button reveals the rest, another the software list
+  const toolControls = document.querySelector("[data-tool-controls]");
+  const allToolsButton = document.querySelector("[data-load-all-tools]");
+  const softwareButton = document.querySelector("[data-show-software]");
+  const refreshToolControls = () => {
+    if (!toolControls) return;
+    toolControls.hidden = !toolControls.querySelector("button");   // both buttons used: drop the empty bar
+  };
+  allToolsButton?.addEventListener("click", () => {
+    document.querySelectorAll("[data-tool]").forEach((item) => { item.hidden = false; });
+    allToolsButton.remove();
+    refreshToolControls();
+  });
+  softwareButton?.addEventListener("click", () => {
+    if (softwareSection) softwareSection.hidden = false;
+    softwareButton.remove();
+    refreshToolControls();
   });
 
   setupArtifactLoader({

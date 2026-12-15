@@ -1611,3 +1611,18 @@ iframe:focus-visible {
 .course-btn-ember:hover,.course-btn-ember:focus-visible{background:#9f4211;border-color:#9f4211;color:#fff}
 .course-btn span[aria-hidden]{margin-left:.35rem}
 @media (max-width:900px){.feature-pair{grid-template-columns:1fr}}
+
+/* Tools: rows of 4, 3, 2 or 1 cards; a short last row sits in the centre */
+.project-grid--tools {
+  --cols: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.project-grid--tools > .project-card {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * 24px) / var(--cols));
+}
+.project-grid--tools > .project-card[hidden] { display: none; }
+@media (max-width: 1100px) { .project-grid--tools { --cols: 3; } }
+@media (max-width: 900px) { .project-grid--tools { --cols: 2; } }
+@media (max-width: 760px) { .project-grid--tools { --cols: 1; } }
