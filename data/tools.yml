@@ -105,16 +105,34 @@ featured:
   alt: Age-Friendly Transit Atlas with pilot region metrics
   type: TCRP B-58 research demo
   description: Explores how aging, transit access, and disability vary across pilot regions.
+- title: pAIper
+  url: https://paiper.streamlit.app/
+  image: /images/tools/paiper.webp
+  alt: pAIper Review Console start screen with readiness, venue fit, evidence and revision panels
+  type: AI manuscript review console
+  description: Checks a manuscript for venue fit, citation integrity, claim risk, and method gaps.
+  secondary_label: GitHub
+  secondary_url: https://github.com/pozapas/pAIper
+- title: NeuroEvac
+  url: https://neuroevac.streamlit.app/
+  image: /images/tools/neuroevac.webp
+  alt: NeuroEvac EEG Analysis Dashboard with raw EEG, preprocessing, spectral and topography pages
+  type: EEG analysis dashboard
+  description: EEG analysis for virtual-reality evacuation studies, from raw signals to spectral power, topography, and anomaly detection.
+  secondary_label: GitHub
+  secondary_url: https://github.com/pozapas/neuroevac
+- title: Pew W152 Dashboard
+  url: https://pew-w152.streamlit.app/
+  image: /images/tools/pew-w152.webp
+  alt: Pew W152 Analytics Dashboard survey overview with respondent counts and a weighted demographic profile
+  type: Survey analytics dashboard
+  description: Survey analysis of AI perceptions and driving-safety attitudes in Pew Research Center's American Trends Panel, Wave 152.
+  secondary_label: GitHub
+  secondary_url: https://github.com/pozapas/pew-w152-dashboard
 open_source:
 - title: Traffic Safety VLM
   url: https://github.com/pozapas/traffic-safety-vlm
   description: Multimodal traffic-safety analysis for live streams and recorded video.
-- title: NeuroEvac
-  url: https://github.com/pozapas/neuroevac
-  description: EEG analysis for virtual-reality evacuation studies.
-- title: Pew W152 Dashboard
-  url: https://github.com/pozapas/pew-w152-dashboard
-  description: Survey analysis of AI perceptions and driving-safety attitudes.
 - title: Crowd-Analyzer
   url: https://github.com/pozapas/Crowd-Analyzer
   description: Computer-vision analysis of pedestrian and crowd movement.
@@ -134,6 +152,3 @@ open_source:
   url: https://pypi.org/project/EnginML/
   description: An educational Python package for core machine-learning workflows.
   source_url: https://github.com/pozapas/EnginML
-- title: pAIper
-  url: https://paiper.streamlit.app/
-  description: An AI manuscript review console for venue fit, citation integrity, claim risk, and method gaps.

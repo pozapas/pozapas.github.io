@@ -1,0 +1,48 @@
+# Keeps the Streamlit Community Cloud apps listed in Tools awake.
+# Streamlit puts an app to sleep after about 12 hours without a visitor, and a plain HTTP request
+# does not count as a visit, so each run opens every app in a real (headless) browser and presses
+# the wake-up button if the app is asleep. Runs every 3 hours, well inside the 12-hour window.
+# pAIper also has its own keep-awake job in pozapas/pAIper; visiting it here as well does no harm.
+name: Keep Streamlit apps awake
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # off the hour: GitHub delays or drops runs scheduled at :00 most often
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # lets the job re-enable itself (see the last step)
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false   # one sleeping app must not stop the visits to the others
+      matrix:
+        app:
+          - https://neuroevac.streamlit.app/
+          - https://pew-w152.streamlit.app/
+          - https://paiper.streamlit.app/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+      - name: Visit app
+        run: python .github/scripts/wake_streamlit.py "${{ matrix.app }}"
+
+  stay-enabled:
+    # GitHub turns off scheduled workflows in a repository with no activity for 60 days.
+    # Re-enabling this workflow on every run keeps the schedule alive even when the site is not edited.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-enable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-apps-awake.yml/enable"

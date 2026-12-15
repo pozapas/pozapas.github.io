@@ -108,8 +108,8 @@
 
       <div class="software-section" data-software-section hidden>
         <div class="software-heading">
-          <h3>Other software and repositories</h3>
-          <p>These projects have source links instead of generated thumbnails.</p>
+          <h3>Open-source projects</h3>
+          <p>Code repositories, a Python package, and curated lists, each with a link to its source.</p>
         </div>
         <div class="software-list">
           {{ range $index, $tool := hugo.Data.tools.open_source }}
@@ -124,8 +124,8 @@
         </div>
       </div>
       <div class="see-more-controls" data-tool-controls>
-        {{ if gt (len hugo.Data.tools.featured) 12 }}<button type="button" class="see-more-artifacts" data-load-all-tools>Show all {{ len hugo.Data.tools.featured }} tools</button>{{ end }}
-        <button type="button" class="see-more-all" data-show-software>Show other software ({{ len hugo.Data.tools.open_source }})</button>
+        {{ if gt (len hugo.Data.tools.featured) 12 }}<button type="button" class="see-more-artifacts" data-load-all-tools>Show all tools</button>{{ end }}
+        <button type="button" class="see-more-all" data-show-software>Show open-source projects</button>
       </div>
     </section>
 
