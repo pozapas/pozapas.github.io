@@ -148,6 +148,9 @@ open_source:
 - title: Awesome Causal AI
   url: https://github.com/pozapas/awesome-causal-ai
   description: A curated collection of causal-AI methods and software.
+- title: Awesome System One Models
+  url: https://github.com/pozapas/awesome-system-one-models
+  description: A curated, evidence-graded collection of System One models (typed probabilistic decision models), with datasets, tooling, and a failure atlas.
 - title: EnginML
   url: https://pypi.org/project/EnginML/
   description: An educational Python package for core machine-learning workflows.
