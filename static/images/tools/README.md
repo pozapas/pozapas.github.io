@@ -18,6 +18,7 @@ The tool records and image paths are in `data/tools.yml`.
 
 ## Current image names
 
+- `legible.webp`
 - `mental-explorer-lab.webp`
 - `pedestrian-fatal-dashboard.webp`
 - `pedat.webp`

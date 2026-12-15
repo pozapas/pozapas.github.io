@@ -1,4 +1,10 @@
 featured:
+- title: Legible
+  url: https://legible-roads.vercel.app/
+  image: /images/tools/legible.webp
+  alt: Legible 3D map of daily vehicle-miles on U.S. interstates, freeways and principal arterials from HPMS 2025
+  type: HPMS road inventory in 3D
+  description: Reads the HPMS 2025 inventories of the 50 states and DC in 3D, with coded roads, item reporting rates, linked count stations, per-state AADT estimates, and the data systems states name.
 - title: Crash Causal Explorer Lab
   url: https://pozapas.github.io/mental-explorer-lab/
   image: /images/tools/mental-explorer-lab.webp
