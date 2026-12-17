@@ -15,8 +15,10 @@ featured:
   url: https://pedestrian-fatal-dashboard.vercel.app/
   image: /images/tools/pedestrian-fatal-dashboard.webp
   alt: Pedestrian Fatal Crash News Observatory dashboard with national crash totals
-  type: Research dashboard
-  description: Tracks news-detected pedestrian fatal crashes and supports review of events, sources, and patterns.
+  type: Research dashboard · Runner-up Award, FIRE 2026
+  description: Tracks news-detected pedestrian fatal crashes and supports review of events, sources, and patterns. Runner-up Award (team) in the SustAI special session at FIRE 2026.
+  secondary_label: Demo video
+  secondary_url: https://youtu.be/YjWTCNNxSL4
 - title: PEDAT
   url: https://pedpush.dev.udot.utah.gov/
   image: /images/tools/pedat.webp
